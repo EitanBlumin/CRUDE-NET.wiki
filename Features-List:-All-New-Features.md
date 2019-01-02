@@ -36,7 +36,8 @@ The following "global" settings should be easily configurable:
   * Toggle Anonymous Registration
   * Toggle User Profiles
 * General Settings
-  * Database Connection String
+  * Database Connection String for the data models
+  * Database Connection String for CRUD configuration tables (i.e. EvoDico tables)
 * More (TBD)
 
 Some of these settings should be database-independent, for added security.
@@ -46,7 +47,7 @@ Perhaps in an editable json file or web.config or something like that.
 
 Other than the CRUD functionality, we'd also like to implement the ability to create custom pages using a rich-text editor.
 
-These pages would have no special dynamic functionality other than their corresponding rich-text editing abilities.
+These pages would have no special dynamic functionality other than their corresponding rich-text editing abilities, and possibly their slug (to be used in dynamic routing for easy-to-use hyperlinks).
 
 # 5. Configurable Recursive Navigation
 
