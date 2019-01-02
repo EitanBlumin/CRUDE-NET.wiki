@@ -59,6 +59,28 @@ var vw = new Evol.ViewAction.Import({
 
 Code: [/js/view-action/action-import.js](https://github.com/evoluteur/evolutility-ui-jquery/blob/master/js/view-action/action-filter.js)
 
+## Collaboration and user comments (exclusive to Evolutility ASP.NET variant)
+
+Any application component can be set to allow users to post comments on any record.
+
+This is done setting Evolutility web control property UserComments to one of the following values:
+
+* None
+* Read only
+* Logged Users
+* Anonymous
+
+[More info on user comments](http://evolutility.org/doc/EvoDoc_Collaboration.aspx)
+
+## EvoDico Wizards
+
+EvoDico provides a set of 4 wizards to build applications more easily.
+
+* [Build Apps](http://evolutility.org/doc/EvoDico_Wiz_Build.aspx) - to build new applications from scratch.
+* [Install Apps](http://evolutility.org/doc/EvoDico_Wiz_Install.aspx) - to install packaged applications
+* [Import XML](http://evolutility.org/doc/EvoDico_Wiz_XML2DB.aspx) - to import existing XML Evolutility metadata
+* [Map DB](http://evolutility.org/doc/EvoDico_Wiz_DBScan.aspx) - to map existing database tables
+
 # More Resources
 
 * [Evolutility ASP.NET Documentation](http://evolutility.org/doc/evodoc.aspx)
