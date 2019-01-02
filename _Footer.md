@@ -1,1 +1,1 @@
-Copyright &copy; Eitan Blumin 2019. All Rights Reserved.
+Copyright &copy; 2019 Eitan Blumin. All Rights Reserved.
