@@ -232,3 +232,10 @@ More sample models: [To-do list](https://github.com/evoluteur/evolutility-ui-rea
  [Address book](https://github.com/evoluteur/evolutility-ui-react/blob/master/src/models/contact.js),
   [Restaurants list](https://github.com/evoluteur/evolutility-ui-react/blob/master/src/models/restaurant.js),
     [Wine cellar](https://github.com/evoluteur/evolutility-ui-react/blob/master/src/models/winecellar.js). 
+
+# More Resources
+
+* [Evolutility ASP.NET Documentation](http://evolutility.org/doc/evodoc.aspx)
+* [Evolutility UI-React Documentation](https://github.com/evoluteur/evolutility-ui-react/blob/master/README.md)
+* [Evolutility UI-JQuery Documentation](https://github.com/evoluteur/evolutility-ui-jquery/blob/master/README.md)
+* [Evolutility Server-Node Documentation](https://github.com/evoluteur/evolutility-server-node/blob/master/README.md)
