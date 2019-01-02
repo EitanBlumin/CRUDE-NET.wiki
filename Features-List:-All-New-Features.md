@@ -1,7 +1,7 @@
 The following features are NOT implemented by Evolutility (and don't seem to be planned either).
 But we'd like to implement these features in our own project.
 
-The features are sorted from most-desirable to less-desirable.
+The features are sorted by priority, from most-desirable to less-desirable.
 
 # 1. Clone Button
 
