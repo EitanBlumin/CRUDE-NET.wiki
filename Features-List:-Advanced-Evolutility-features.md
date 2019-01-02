@@ -61,7 +61,7 @@ Code: [/js/view-action/action-import.js](https://github.com/evoluteur/evolutilit
 
 # More Resources
 
-* Evolutility ASP.NET [Documentation](http://evolutility.org/doc/evodoc.aspx)
-* Evolutility UI-React [Documentation](https://github.com/evoluteur/evolutility-ui-react/blob/master/README.md)
-* Evolutility UI-JQuery [Documentation](https://github.com/evoluteur/evolutility-ui-jquery/blob/master/README.md)
-* Evolutility Server-Node [Documentation](https://github.com/evoluteur/evolutility-server-node/blob/master/README.md)
+* [Evolutility ASP.NET Documentation](http://evolutility.org/doc/evodoc.aspx)
+* [Evolutility UI-React Documentation](https://github.com/evoluteur/evolutility-ui-react/blob/master/README.md)
+* [Evolutility UI-JQuery Documentation](https://github.com/evoluteur/evolutility-ui-jquery/blob/master/README.md)
+* [Evolutility Server-Node Documentation](https://github.com/evoluteur/evolutility-server-node/blob/master/README.md)
