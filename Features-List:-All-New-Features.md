@@ -66,6 +66,8 @@ A navigation link can be "activated" by more than one form (in case there are fo
 The CRUD portal should visually implement the AdminLTE design template, instead of the default one.
 This is optional, though. But some of its functionality is desirable.
 
+AdminLTE has an open source version which is available here: [https://github.com/almasaeed2010/AdminLTE](https://github.com/almasaeed2010/AdminLTE)
+
 # 7. Advanced Security Options
 
 The ASP.NET variant of Evolutility provides basic user authentication functionality.
