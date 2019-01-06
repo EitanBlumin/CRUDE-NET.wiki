@@ -47,21 +47,23 @@ Perhaps in an editable json file or web.config or something like that.
 
 Other than the CRUD functionality, we'd also like to implement the ability to create custom pages for miscellaneous uses.
 
-These pages would have no special dynamic functionality other than their changing their slug link (to be used in dynamic routing for easy-to-use hyperlinks).
+These pages would have no special dynamic functionality other than being able to change their slug path (to be used in dynamic routing for easy-to-use hyperlinks).
 
 There would be 3 different types of custom pages:
 
-## 4.1. Rich-Text Editor for Custom Pages
+### 4.1. Rich-Text Editor for Custom Pages
 
-These pages would be modified using a rich-text editor (i.e. wysiwyg). Their contents would be saved inside the database.
+These pages would be modified using a rich-text editor (i.e. wysiwyg).
 
-## 4.2. All-Purpose iFrame for Custom Pages
+Their contents would be saved inside the database.
+
+### 4.2. All-Purpose iFrame for Custom Pages
 
 These custom pages would embed an iframe as the content of the page.
 
 Only the path to the iframe content would be stored inside the database.
 
-## 4.3. Do-It-Yourself Custom Pages
+### 4.3. Do-It-Yourself Custom Pages
 
 These are not so much "custom pages" as it simply is a sort of blank "template" file that would be provided as part of the portal.
 This "template" file would only contain the code necessary to display the header and footer of the website.
