@@ -89,6 +89,8 @@ If a link points to a different page, then it would automatically be set as "act
 
 A navigation link can be "activated" by more than one form (in case there are forms that link to each other, and/or if there's a hierarchical relationship between them).
 
+Example: [loadSideNav() function in CRUDE-ASP](https://github.com/EitanBlumin/CRUDE-ASP/blob/master/src/AdminLTE/dist/asp/inc_header.asp#L231-L296)
+
 # 6. AdminLTE Template
 
 The CRUD portal should visually implement the AdminLTE design template, instead of the default one.
