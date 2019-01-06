@@ -20,6 +20,10 @@ Each such an action button can be either one of the following:
 
 Action buttons could be placed either at the top of the page (at the toolbar), and possibly even be formatted as a hierarchical menu, or as contextual buttons per each row in the List view (right next to the Edit/Clone/Delete buttons).
 
+For example, the "Cities" button in this screenshot from Laravel CRUDBooster:
+
+![](http://crudbooster.com/uploads/2017-03/e62547c98238091da0b27de62353319c.png)
+
 # 3. Site-Wide Settings
 
 The following "global" settings should be easily configurable:
@@ -104,5 +108,9 @@ Obviously not any visitor should have the ability to modify the forms and data, 
 Initially, we'll only need to determine whether the visitor is an "admin" or a "moderator" or a "visitor", which would determine whether they can configure and create forms, or just edit their configured content, or just view the data, respectively.
 
 After that, it would probably be a good idea to implement custom "roles" where you can set which roles can access which form, and which operations they can perform on them.
+
+For example, privilege management in Laravel CRUDBooster:
+
+![](http://crudbooster.com/uploads/2017-03/b06a30a508a4774aabe60246468913d5.png)
 
 Ideally, it would be best to also be able to use SSO services such as Office 365, Google, Facebook, Twitter, etc. But that would be much harder to implement due to the SSL and OAuth requirements, creating and uploading certificates, etc.
