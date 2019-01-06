@@ -24,7 +24,7 @@ Unfortunately, they both lack certain features that I believe are critical, but 
     * And it's why I chose Angular/React as front-end because after build I can just copy and paste the files into wwwroot and it'll work.
     * No need for 3rd party installations (such as Docker, Node.js or Apachee), and no need to run any executable in order to make it work (such as dotnet run or npm start).
 
-2. The database backend MUST be Microsoft SQL Server. This is NOT negotiable.
+2. The database backend MUST be Microsoft SQL Server. This is NOT negotiable (although, assuming the DB layer would be decoupled, integrating other database platforms at a later stage is not out of the question).
 
 3. The ability to create and manage forms/views/modules/components/however you wanna call it, MUST be in an easy-to-use graphical user interface, changes in which would be seen immediately in the portal.
 
