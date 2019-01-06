@@ -20,9 +20,9 @@ Unfortunately, they both lack certain features that I believe are critical, but 
 
 1. The development stack must be such as to allow as few installations and 3rd party programs as possible during deployment.
 
-  * This is why I chose ASP.NET because it already relies on pre-existing Windows components.
-  * And it's why I chose Angular/React as front-end because after build I can just copy and paste the files into wwwroot and it'll work.
-  * No need for 3rd party installations (such as Docker or Node.js), and no need to run any executable in order to make it work (such as dotnet run or npm start).
+    * This is why I chose ASP.NET because it already relies on pre-existing Windows components.
+    * And it's why I chose Angular/React as front-end because after build I can just copy and paste the files into wwwroot and it'll work.
+    * No need for 3rd party installations (such as Docker, Node.js or Apachee), and no need to run any executable in order to make it work (such as dotnet run or npm start).
 
 2. The database backend MUST be Microsoft SQL Server. This is NOT negotiable.
 
