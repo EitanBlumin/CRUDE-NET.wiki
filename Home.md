@@ -11,9 +11,9 @@ The project's aim is to implement a CRUD application generator.
 
 I want to base it on AdminLTE template and Evolutility, but I'm open to other ideas.
 
-The best examples I could find that were closest to my vision of a CRUD generator are [Evolutility](http://www.evolutility.org/) and [CRUDBooster](http://crudbooster.com).
+The best examples I could find that were closest to my vision of a CRUD generator are [Evolutility](http://www.evolutility.org/), [CRUDBooster](http://crudbooster.com) and [Serenity](https://github.com/volkanceylan/Serenity).
 
-Unfortunately, they both lack certain features that I believe are critical, but since they're both open-source, they can be leveraged as a good starting point.
+Unfortunately, they all lack certain features that I believe are critical, but since they're open-source, they can be leveraged as a good starting point.
 
 
 ## Most crucial requirements:
@@ -31,6 +31,7 @@ Unfortunately, they both lack certain features that I believe are critical, but 
 ## Related resources:
 
 * [CRUDBooster on PHP and Laravel](https://github.com/crocodic-studio/crudbooster)
+* [Serenity on ASP.NET Core MVC and Typescript](https://github.com/volkanceylan/Serenity)
 * [Evolutility on ASP.NET Webforms + SQL Server](https://github.com/evoluteur/evolutility-asp.net)
 * [Evolutility on React + Node.js + PostgreSQL](https://github.com/evoluteur/evolutility-ui-react)
 * [AdminLTE visual template](https://github.com/almasaeed2010/AdminLTE)
