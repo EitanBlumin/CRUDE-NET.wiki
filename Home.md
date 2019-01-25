@@ -35,6 +35,6 @@ Unfortunately, they all lack certain features that I believe are critical, but s
 * [Evolutility on ASP.NET Webforms + SQL Server](https://github.com/evoluteur/evolutility-asp.net)
 * [Evolutility on React + Node.js + PostgreSQL](https://github.com/evoluteur/evolutility-ui-react)
 * [AdminLTE visual template](https://github.com/almasaeed2010/AdminLTE)
-* [Blur Admin visual template] (https://github.com/akveo/blur-admin)
+* [Blur Admin visual template](https://github.com/akveo/blur-admin)
 * [CRUDE-ASP (my own disastrous attempt at doing it myself)](https://github.com/EitanBlumin/CRUDE-ASP)
 
