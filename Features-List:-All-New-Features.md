@@ -16,7 +16,7 @@ Each such an action button can be either one of the following:
 1. Regular HTTP link
 2. Custom database T-SQL command
 3. Parameterized database T-SQL command (will use a modal dialog to set parameter values before execution, and/or use pre-configured "default" values)
-4. Custom client-side function in Angular/React
+4. Custom client-side function in Angular/React (if this feature proves too complicated, don't worry about it. It's not priority).
 
 Action buttons could be placed either at the top of the page (at the toolbar), and possibly even be formatted as a hierarchical menu, or as contextual buttons per each row in the List view (right next to the Edit/Clone/Delete buttons).
 
@@ -39,6 +39,8 @@ The following "global" settings should be easily configurable:
 * Security Settings
   * Toggle Anonymous Registration
   * Toggle User Profiles
+  * Manage roles and permissions
+  * Configure SSO integrations
 * General Settings
   * Database Connection String for the data models
   * Database Connection String for CRUD configuration tables (i.e. EvoDico tables)
@@ -94,17 +96,23 @@ Example:
 [loadSideNav() recursive function in CRUDE-ASP](https://github.com/EitanBlumin/CRUDE-ASP/blob/master/src/AdminLTE/dist/asp/inc_header.asp#L231-L296)
 and [this recursive function in CRUDE-ASP footer to highlight the nav links](https://github.com/EitanBlumin/CRUDE-ASP/blob/master/src/AdminLTE/dist/asp/inc_footer_jscripts.asp#L79-L143).
 
-# 6. AdminLTE Template
+Ideally, the interface to manage the navigation menu should be an interactive tree view with draggable nodes. For example: http://akveo.com/blur-admin-mint/#/components/tree
 
-The CRUD portal should visually implement the AdminLTE design template, instead of the default one.
+# 6. Admin Template
+
+The CRUD portal should visually implement either the AdminLTE or Blur-Admin design template, instead of the default one.
 This is optional, though. But some of its functionality is desirable.
 
-AdminLTE has an open source version which is available here: [https://github.com/almasaeed2010/AdminLTE](https://github.com/almasaeed2010/AdminLTE)
+These Admin templates have an open source version which are available here: 
+
+https://github.com/almasaeed2010/AdminLTE
+
+https://github.com/akveo/blur-admin
 
 # 7. Advanced Security Options
 
 The ASP.NET variant of Evolutility provides basic user authentication functionality.
-I don't think the other two variants have such functionality implemented.
+I don't think the other two variants have such functionality implemented. But the other crud generator do (serenity for example).
 
 Either way, what we want is this:
 
@@ -119,3 +127,15 @@ For example, privilege management in Laravel CRUDBooster:
 ![](http://crudbooster.com/uploads/2017-03/b06a30a508a4774aabe60246468913d5.png)
 
 Ideally, it would be best to also be able to use SSO services such as Office 365, Google, Facebook, Twitter, etc. But that would be much harder to implement due to the SSL and OAuth requirements, creating and uploading certificates, etc.
+
+# 8. Wizards and other grouping templates
+
+In addition to panels and tabs as they are implemented in Evolutility, I think it should be fairly easy to implement additional methods of grouping sets of form fields. Specifically:
+
+* Wizards (each group represented as a step in the wizard)
+* Accordion grouping
+
+Examples:
+
+* http://akveo.com/blur-admin-mint/#/ui/tabs
+* http://akveo.com/blur-admin-mint/#/form/wizard
