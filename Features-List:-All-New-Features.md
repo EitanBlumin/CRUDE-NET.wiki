@@ -139,3 +139,15 @@ Examples:
 
 * http://akveo.com/blur-admin-mint/#/ui/tabs
 * http://akveo.com/blur-admin-mint/#/form/wizard
+
+# 9. Optional installable extensions/plugins
+
+This is obviously super advanced and may be reserved for premium licenses or something... But basically the idea is to let administrators install plugins that would extend the functionality of their portal. In essence, "installing an app".  For example:
+
+* E-commerce app (products list, cart, checkout, etc)
+* To-do list
+* Calendar app
+* Messaging app
+* Forums app
+
+I have no idea how one should go about implementing such an ability, but it should be possible technically.
