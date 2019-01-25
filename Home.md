@@ -9,7 +9,7 @@ Welcome to the CRUDE-NET wiki!
 
 The project's aim is to implement a CRUD application generator.
 
-I want to base it on AdminLTE template and Evolutility, but I'm open to other ideas.
+I want to base it on AdminLTE (or Blur Admin) template, and an existing open source crud generator such as Evolutility or serenity, but I'm open to other ideas.
 
 The best examples I could find that were closest to my vision of a CRUD generator are [Evolutility](http://www.evolutility.org/), [CRUDBooster](http://crudbooster.com) and [Serenity](https://github.com/volkanceylan/Serenity).
 
@@ -35,5 +35,6 @@ Unfortunately, they all lack certain features that I believe are critical, but s
 * [Evolutility on ASP.NET Webforms + SQL Server](https://github.com/evoluteur/evolutility-asp.net)
 * [Evolutility on React + Node.js + PostgreSQL](https://github.com/evoluteur/evolutility-ui-react)
 * [AdminLTE visual template](https://github.com/almasaeed2010/AdminLTE)
+* [Blur Admin visual template] (https://github.com/akveo/blur-admin)
 * [CRUDE-ASP (my own disastrous attempt at doing it myself)](https://github.com/EitanBlumin/CRUDE-ASP)
 
