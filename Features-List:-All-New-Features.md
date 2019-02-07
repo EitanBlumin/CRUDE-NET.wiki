@@ -89,6 +89,8 @@ If a link points to a form, it would automatically be visibly set as "active" wh
 
 If a link points to a different page, then it would automatically be set as "active" when that page is viewed.
 
+Also, a navigation link may optionally have a setting telling it that its target should be opened inside an IFRAME object. In this case, clicking on the navigation link will open a special page which would receive the navigation item ID as a parameter, and this special page will open the designated target inside an IFRAME window. This would be a good feature for opening resources outside the portal (for example, third party web apps such as Sharepoint, or SQL Server Reporting Services).
+
 A navigation link can be "activated" by more than one form (in case there are forms that link to each other, and/or if there's a hierarchical relationship between them).
 
 Example:
@@ -100,7 +102,7 @@ Ideally, the interface to manage the navigation menu should be an interactive tr
 
 # 6. Admin Template
 
-The CRUD portal should visually implement either the AdminLTE or Blur-Admin design template, instead of the default one.
+The CRUD portal should visually implement either the AdminLTE or Blur-Admin design template (or something comparable), instead of the default one.
 This is optional, though. But some of its functionality is desirable.
 
 These Admin templates have an open source version which are available here: 
@@ -150,4 +152,4 @@ This is obviously super advanced and may be reserved for premium licenses or som
 * Messaging app
 * Forums app
 
-I have no idea how one should go about implementing such an ability, but it should be possible technically.
+I have no idea how one should go about implementing such an ability, but I think it should technically be possible.
