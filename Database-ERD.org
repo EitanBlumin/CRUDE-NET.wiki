@@ -48,6 +48,44 @@ Each record in this table represents a single data model / component, with a sin
   - Page Size Selection	(toggles whether to allow users to select how many rows per page)
   - Client-Side State Save (toggles saving a cookie in the client browser with the quick-search and paging info, which would be restored upon next visit to page)
 
+* crude.DataViewFieldGroup
+
+Field Groups are used to divide a page into several "pseudo-pages" that would contain different sets of panels displayed separately. A field group contains one or more panels and fields.
+A field group can be displayed as:
+
+- Tabs
+- Pill Tabs
+- Accordion
+- Wizard Steps
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|FieldGroupID|Auto Increment|Primary Key|
+|ViewID|Foreign Key|References =crude.DataView=|
+|Label|String(100)|Field group title to be displayed to users|
+|Description|String(max)|A rich-text description to be displayed at the top of the field group|
+|Order|Int|A number representing the order in which the group should be displayed|
+|Style|Enum|Sets the type of field group, determining how it would look like. Possible values:
+  - Tabs
+  - Pills
+  - Vertical Tabs
+  - Vertical Pills
+  - Accordion
+  - Wizard Steps
+
+* crude.DataViewPanel
+
+Panels are used to visually group fields on the screen (in edit and view modes).
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|PanelID|Auto Increment|Primary Key|
+|FieldGroupID|Foreign Key|References =crude.DataViewFieldGroup=|
+|Label|String(100)|The panel's title to be displayed to users|
+|Description|String(max)|A rich-text description to be displayed at the top of the panel|
+|Order|Int|A number representing the order in which the panel should be displayed|
+|Width|Int|A number between 1 and 100, representing in percents how much space the panel would take|
+|Optional|Boolean|Toggles whether to skip the panel from displaying, if every field contained is empty and optional (in View mode only).|
 
 * crude.DataViewField
 
@@ -56,7 +94,7 @@ The data view fields represent fields on the screen, and database columns at onc
 |Column Name|Data Type|Description|
 |---+---+----|
 |FieldID|Auto Increment|Primary Key|
-|ViewID|Foreign Key|References =crude.DataView=|
+|PanelID|Foreign Key|References =crude.DataViewPanel=|
 |FieldLabel|String(100)|The field title visible to users|
 |FieldHelp|String(4000)|Help text to be displayed under the field while editing|
 |FieldTooltip|String(1000)|Tooltip text to be displayed when hovering over the field while viewing|
@@ -101,4 +139,4 @@ The data view fields represent fields on the screen, and database columns at onc
 |DBLOVAddition|String(1000)|SQL expression to be added to the end of the list of values SQL query, after the FROM expression. This can be used for adding =WHERE=, =GROUP BY=, =HAVING= and =ORDER BY= expressions. All in all, the list of values SQL query would be constructed like this: "SELECT =DBLOVValueColumn= AS lovvalue, =DBLOVLabelColumn= AS lovlabel, =DBLOVGroupColumn= AS lovgroup FROM =DBLOVTable= =DBLOVAddition="|
 
 
-TBA
+TBA (this page is work-in-progress)
