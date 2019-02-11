@@ -1,0 +1,104 @@
+* crude.DataView
+
+Each record in this table represents a single data model / component, with a single underlying database source (either a table/view or a stored procedure).
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|ViewId|Auto Increment|Primary Key|
+|Title|String(100)|Used as page title|
+|Description|String(max)|Rich free-text displayed on the main component page|
+|Entity|String(100)|User's object name for the database object. For example: "contact". Default value: "item"|
+|Entities|String(100)|Plural for entity. Default value: "items"|
+|DBConnectionString|String(200)|A connection string identifier name as configured in web.config's list of connection strings|
+|DBTable|String(300)|Name of driving table for the component|
+|DBPKColumn|String(255)|Name of the primary key column used as record identifier|
+|DBUserColumn|String(255)|In multiple-users environment, specify the column name of the “author column” designating the specific user author of the record. Default is NULL which means the feature is disabled for this component|
+|DBOrderBy|String(1000)|List of column names to include in the default "order by" SQL clause|
+|DBWhere|String(4000)|SQL where clause to limit the dataset manipulated, must use the alias "T" for the driving table. Example: "T.Deleted <> 1 AND T.DateAdded > GETDATE()-360" |
+|SPSource|String(300)|Name of the stored procedure for paging search results. Replaces =DBTable= as source. Expected parameters: @SQLwhere, @SQLorderby, @PageSize, @PageNumber, @UserId|
+|SPDelete|String(300)|Name of the stored procedure for deleting records. Expected parameters: @ItemID, @UserId.|
+|SPModify|String(300)|Name of the stored procedure for updating or inserting records. Expected parameters: @ItemID (null if inserting), @Field1, @Field2, ... one parameter per each editable field, ordered.|
+|DataTableDefaultPageSize|Int|Sets the default number of records per page. Ignored if pagination is disabled.|
+|DataTablePagingStyle|Enum|Sets how pagination buttons would look like. Ignored if pagination is disabled. Possible values:
+  - First, Previous, Next and Last buttons, plus page numbers
+  - Previous and Next buttons, plus page numbers
+  - Previous and Next buttons only
+  - Page number buttons only
+  - First, Previous, Next and Last buttons
+  - First and Last buttons, plus page numbers
+|DataTableActionButtonStyle|Enum|Sets how the action buttons of the component would look like. Possible values:
+  - Buttons - Icon and Text
+  - Buttons - Icon Only
+  - Buttons - Text Only
+  - Hyperlink - Icon and Text
+  - Hyperlink - Icon Only
+  - Hyperlink - Text Only
+|Flags|Int|A bitwise multi-value field for various component toggles. Possible values:
+  - Allow Edit
+  - Allow Add
+  - Allow Delete
+  - Allow Clone
+  - Enable Items List
+  - Enable Server-Side Search
+  - Enable Quick-Search (toggles whether to allow quick free-text search on the table)
+  - Show Info (toggles an info bar indicating how many rows out of what total are currently being showed)
+  - Column Footers (toggles whether to show column headers at the bottom of the table as well)
+  - Sortable Columns (toggles whether to allow users to dynamically sort columns)
+  - Pagination (toggles whether to split records into pages based on page size)
+  - Page Size Selection	(toggles whether to allow users to select how many rows per page)
+  - Client-Side State Save (toggles saving a cookie in the client browser with the quick-search and paging info, which would be restored upon next visit to page)
+
+
+* crude.DataViewField
+
+The data view fields represent fields on the screen, and database columns at once. It is the most used element and the element with the most attributes. Database columns hidden to the user (like the primary key of the driving table) are not declared.
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|FieldID|Auto Increment|Primary Key|
+|ViewID|Foreign Key|References =crude.DataView=|
+|FieldLabel|String(100)|The field title visible to users|
+|FieldHelp|String(4000)|Help text to be displayed under the field while editing|
+|FieldTooltip|String(1000)|Tooltip text to be displayed when hovering over the field while viewing|
+|FieldPlaceholder|String(1000)|Expression to be used as placeholder while editing this field|
+|FieldOrder|Int|Number representing the order in which this field will be displayed.|
+|FieldType|Enum|The type of the field as described in more details in [[#][field types]]. Possible values:
+  - boolean (yes/no)
+  - integer
+  - decimal
+  - text
+  - textarea
+  - date
+  - datetime
+  - time
+  - email
+  - phone
+  - password
+  - formula (computed SQL formula, must be read-only)
+  - html (Rich Text Format)
+  - image (Path to file)
+  - dropdown (list of values)
+  - multi-selection dropdown (list of values)
+  - url
+|FieldDefault|String(max)|Default value for the field displayed while creating a new record|
+|FieldFormat|String(100)|Format for fields of type =boolean=, =date=, =datetime=, =time=, =decimal=, or =integer=. Examples: "$'#,##0.00", "YYYY-MM-DD"|
+|MaxLength|Int|Maximum number of characters allowed for the field (relevant to most field types)|
+|Height|Int|Height property for certain field types: =textarea=, =html=, =image= and multi-selection dropdown|
+|Width|Int|Width property (relevant to most field types)|
+|URLLabel|String(300)|Expression to be used as URL label for =url= field types|
+|URLPath|String(4000)|Expression to be used as URL path for =url= field types|
+|URLStyle|Enum|Sets how the URL link would look like. Relevant to =url= field types. Possible values:
+  - Hyperlink
+  - Button
+|DBColumn|String(255)|Database source column (SQL name) for the field|
+|DBColumnImage|String(255)|Optional database column (SQL name) containing the filename of the image to display for this field.|
+|DBColumnGlyph|String(255)|Optional database column (SQL name) containing the CSS class name to use as a glyph for this field.|
+|DBLOVConnectionString|String(200)|A connection string identifier name as configured in web.config's list of connection strings. To be used for displaying values for list of values field types (dropdown and multi-selection dropdown)|
+|DBLOVTable|String(300)|Name of driving table for list of values field types|
+|DBLOVValueColumn|String(255)|Name of the primary key column used as value for list of values field types|
+|DBLOVLabelColumn|String(255)|Name of the column used as label for list of values field types|
+|DBLOVGroupColumn|String(255)|Name of the column used as group label for list of values field types|
+|DBLOVAddition|String(1000)|SQL expression to be added to the end of the list of values SQL query, after the FROM expression. This can be used for adding =WHERE=, =GROUP BY=, =HAVING= and =ORDER BY= expressions. All in all, the list of values SQL query would be constructed like this: "SELECT =DBLOVValueColumn= AS lovvalue, =DBLOVLabelColumn= AS lovlabel, =DBLOVGroupColumn= AS lovgroup FROM =DBLOVTable= =DBLOVAddition="|
+
+
+TBA
