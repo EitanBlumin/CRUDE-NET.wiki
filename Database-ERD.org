@@ -115,6 +115,7 @@ The data view fields represent fields on the screen, and database columns at onc
   - formula (computed SQL formula, must be read-only)
   - html (Rich Text Format)
   - image (Path to file)
+  - document (Path to file)
   - dropdown (list of values)
   - multi-selection dropdown (list of values)
   - url
