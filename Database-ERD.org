@@ -261,7 +261,7 @@ A modal dialog will be displayed for setting parameter values before execution, 
 |Tooltip|String(1000)|Tooltip text to be displayed when hovering over the parameter|
 |Placeholder|String(1000)|Expression to be used as placeholder|
 |ParamOrder|Int|Number representing the order in which this parameter will be displayed.|
-|ParamType|Enum|The type of the parameter as described in more details in [[#][field types]]. Possible values:
+|ParamType|Enum|The type of the parameter as described in more details in [[Field-Types][field types]]. Possible values:
   - boolean (yes/no)
   - integer
   - decimal
