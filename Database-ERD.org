@@ -5,7 +5,6 @@ In this page:
 - [[#crudedataviewpanel][crude.DataViewPanel]]
 - [[#crudedataviewfield][crude.DataViewField]]
 - [[#crudedataviewgridpanel][crude.DataViewGridPanel]]
-- [[#crudedataviewgridpanelfield][crude.DataViewGridPanelField]]
 - [[#crudedataviewquery][crude.DataViewQuery]]
 - [[#crudedataviewaction][crude.DataViewAction]]
 - [[#crudedataviewactionparameter][crude.DataViewActionParameter]]
@@ -175,13 +174,45 @@ TBA (this page is work-in-progress):
 
 Equivalent of Evolutility's =panel-details=
 
-* crude.DataViewGridPanelField
+Grid Panels allow for nested sub-entities within the driving entities. In other words, it allows for hierarchical data and adds the feature of master-details. The sub-entity (or detail) can be edited within the page as a grid, or by linking to another page using the sub-entity as its driving entity.
 
-Fields collection within a grid panel
+The screenshot below shows an order. The master is composed of 3 panels, one panel-details and another panel for the total.
+
+[[http://www.evolutility.org/doc/pix/ui/panel-details.gif]]
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|GridPanelID|Auto Increment|Primary Key|
+|PanelID|Foreign Key|References crude.DataViewPanel. Used for determining position of the grid in the screen.|
+|ViewID|Foreign Key|References crude.DataView. Used for configuring the DB table source and fields.|
+|Flags|Int|A bitwise multi-value field for setting various toggles. Possible values TBD (for future use)|
+
+* crude.DataViewQueryGroups
+
+Equivalent of Evolutility's =queries= also know as "Selections"
+
+It is possible to add canned queries as a "Selections" button on the toolbar.
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|QueryGroupID|Auto Increment|Primary Key|
+|ViewID|Foreign Key|References crude.DataView.|
+|Label|String(255)|Group title|
+|Description|String(max)|Introduction rich-text displayed above the list of queries.|
+|GroupOrder|Int|Number determining the order in which the query group will be displayed within the list (if there's more than one).|
 
 * crude.DataViewQuery
 
-Equivalent of Evolutility's =queries= also know as "Selections"
+Equivalent of Evolutility's =query= used within "Selections"
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|QueryID|Auto Increment|Primary Key|
+|QueryGroupID|Foreign Key|References crude.DataViewQueryGroup.|
+|Label|String(255)|Query title|
+|QueryOrder|Int|Number determining the order in which the query will be displayed within the list.|
+|QueryID|String(50)|Key used to identity each query within the list. Each key can be used in links within the page to force the control to display the corresponding query. Example: Assuming "sfo" is a QueryID you entered for one of the queries, a link to it would look like this: "<a href="javascript:__doPostBack('evo1','q:sfo')">Restaurants in San Francisco</a>"|
+|DBWhere|String(4000)|SQL Where clause for the query|
 
 * crude.DataViewAction
 
