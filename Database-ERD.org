@@ -15,7 +15,7 @@ Each record in this table represents a single data model / component, with a sin
 |DBUserColumn|String(255)|In multiple-users environment, specify the column name of the “author column” designating the specific user author of the record. Default is NULL which means the feature is disabled for this component|
 |DBOrderBy|String(1000)|List of column names to include in the default "order by" SQL clause|
 |DBWhere|String(4000)|SQL where clause to limit the dataset manipulated, must use the alias "T" for the driving table. Example: "T.Deleted <> 1 AND T.DateAdded > GETDATE()-360" |
-|SPSource|String(300)|Name of the stored procedure for paging search results. Replaces =DBTable= as source. Expected parameters: @SQLwhere, @SQLorderby, @PageSize, @PageNumber, @UserId|
+|SPSource|String(300)|Name of the stored procedure for paging search results. Replaces =DBTable= as source. Expected parameters: @SQLdeclare, @SQLwhere, @SQLorderby, @PageSize, @PageNumber, @UserId|
 |SPDelete|String(300)|Name of the stored procedure for deleting records. Expected parameters: @ItemID, @UserId.|
 |SPModify|String(300)|Name of the stored procedure for updating or inserting records. Expected parameters: @ItemID (null if inserting), @Field1, @Field2, ... one parameter per each editable field, ordered.|
 |DataTableDefaultPageSize|Int|Sets the default number of records per page. Ignored if pagination is disabled.|
