@@ -61,7 +61,7 @@ A field group can be displayed as:
 |Column Name|Data Type|Description|
 |---+---+----|
 |FieldGroupID|Auto Increment|Primary Key|
-|ViewID|Foreign Key|References =crude.DataView=|
+|ViewID|Foreign Key|References crude.DataView|
 |Label|String(100)|Field group title to be displayed to users|
 |Description|String(max)|A rich-text description to be displayed at the top of the field group|
 |Order|Int|A number representing the order in which the group should be displayed|
@@ -80,7 +80,7 @@ Panels are used to visually group fields on the screen (in edit and view modes).
 |Column Name|Data Type|Description|
 |---+---+----|
 |PanelID|Auto Increment|Primary Key|
-|FieldGroupID|Foreign Key|References =crude.DataViewFieldGroup=|
+|FieldGroupID|Foreign Key|References crude.DataViewFieldGroup|
 |Label|String(100)|The panel's title to be displayed to users|
 |Description|String(max)|A rich-text description to be displayed at the top of the panel|
 |Order|Int|A number representing the order in which the panel should be displayed|
@@ -94,7 +94,7 @@ The data view fields represent fields on the screen, and database columns at onc
 |Column Name|Data Type|Description|
 |---+---+----|
 |FieldID|Auto Increment|Primary Key|
-|PanelID|Foreign Key|References =crude.DataViewPanel=|
+|PanelID|Foreign Key|References crude.DataViewPanel|
 |FieldLabel|String(100)|The field title visible to users|
 |FieldHelp|String(4000)|Help text to be displayed under the field while editing|
 |FieldTooltip|String(1000)|Tooltip text to be displayed when hovering over the field while viewing|
