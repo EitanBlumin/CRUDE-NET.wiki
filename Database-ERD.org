@@ -18,7 +18,7 @@ Each record in this table represents a single data model / component, with a sin
 |SPSource|String(300)|Name of the stored procedure for paging search results. Replaces =DBTable= as source. Expected parameters: @SQLdeclare, @SQLwhere, @SQLorderby, @PageSize, @PageNumber, @UserId|
 |SPGetOne|String(300)|Name of stored procedure for retrieving details of a single record. Expected parameters: @ItemID, @UserID.
 |SPDelete|String(300)|Name of the stored procedure for deleting records. Expected parameters: @ItemID, @UserId.|
-|SPModify|String(300)|Name of the stored procedure for updating or inserting records. Expected parameters: @ItemID (null if inserting), @Field1, @Field2, ... one parameter per each editable field, ordered.|
+|SPModify|String(300)|Name of the stored procedure for updating or inserting records. Expected parameters: @ItemID (null if inserting), @UserID, @Field1, @Field2, etc... (one parameter per each editable field, ordered).|
 |DataTableDefaultPageSize|Int|Sets the default number of records per page. Ignored if pagination is disabled.|
 |DataTablePagingStyle|Enum|Sets how pagination buttons would look like. Ignored if pagination is disabled. Possible values:
   - First, Previous, Next and Last buttons, plus page numbers
