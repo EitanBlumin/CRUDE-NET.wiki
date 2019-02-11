@@ -5,6 +5,7 @@ In this page:
 - [[#crudedataviewpanel][crude.DataViewPanel]]
 - [[#crudedataviewfield][crude.DataViewField]]
 - [[#crudedataviewgridpanel][crude.DataViewGridPanel]]
+- [[#crudedataviewquerygroup][crude.DataViewQueryGroup]]
 - [[#crudedataviewquery][crude.DataViewQuery]]
 - [[#crudedataviewaction][crude.DataViewAction]]
 - [[#crudedataviewactionparameter][crude.DataViewActionParameter]]
