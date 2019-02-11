@@ -129,7 +129,7 @@ The data view fields represent fields on the screen, and database columns at onc
 |Tooltip|String(1000)|Tooltip text to be displayed when hovering over the field while viewing|
 |Placeholder|String(1000)|Expression to be used as placeholder while editing this field|
 |FieldOrder|Int|Number representing the order in which this field will be displayed.|
-|FieldType|Enum|The type of the field as described in more details in [[#][field types]]. Possible values:
+|FieldType|Enum|The type of the field as described in more details in [[Field-Types][field types]]. Possible values:
   - boolean (yes/no)
   - integer
   - decimal
