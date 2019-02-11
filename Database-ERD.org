@@ -1,4 +1,26 @@
+In this page:
+
+- [[#crudedataview][crude.DataView]]
+- [[#crudedataviewpanelgroup][crude.DataViewPanelGroup]]
+- [[#crudedataviewpanel][crude.DataViewPanel]]
+- [[#crudedataviewfield][crude.DataViewField]]
+- [[#crudedataviewgridpanel][crude.DataViewGridPanel]]
+- [[#crudedataviewgridpanelfield][crude.DataViewGridPanelField]]
+- [[#crudedataviewquery][crude.DataViewQuery]]
+- [[#crudedataviewaction][crude.DataViewAction]]
+- [[#crudedataviewactionparameter][crude.DataViewActionParameter]]
+- [[#crudedataviewchart][crude.DataViewChart]]
+- [[#crudecomment][crude.Comment]]
+- [[#crudenavmenu][crude.NavMenu]]
+- [[#crudenavmenuitem][crude.NavMenuItem]]
+- [[#crudeuser][crude.User]]
+- [[#cruderole][crude.Role]]
+- [[#crudeuserroles][crude.UserRoles]]
+- [[#cruderolepermissions][crude.RolePermissions]]
+
 * crude.DataView
+
+Equivalent of Evolutility's =form= element.
 
 Each record in this table represents a single data model / component, with a single underlying database source (either a table/view or a stored procedure).
 
@@ -49,10 +71,12 @@ Each record in this table represents a single data model / component, with a sin
   - Page Size Selection	(toggles whether to allow users to select how many rows per page)
   - Client-Side State Save (toggles saving a cookie in the client browser with the quick-search and paging info, which would be restored upon next visit to page)
 
-* crude.DataViewFieldGroup
+* crude.DataViewPanelGroup
 
-Field Groups are used to divide a page into several "pseudo-pages" that would contain different sets of panels displayed separately. A field group contains one or more panels and fields.
-A field group can be displayed as:
+Equivalent of Evolutility's =tab= element.
+
+Panel Groups are used to divide a page into several "pseudo-pages" that would contain different sets of panels displayed separately. A panel group contains one or more panels and fields.
+A group can be displayed as:
 
 - Tabs
 - Pill Tabs
@@ -61,12 +85,12 @@ A field group can be displayed as:
 
 |Column Name|Data Type|Description|
 |---+---+----|
-|FieldGroupID|Auto Increment|Primary Key|
+|GroupID|Auto Increment|Primary Key|
 |ViewID|Foreign Key|References crude.DataView|
-|Label|String(100)|Field group title to be displayed to users|
-|Description|String(max)|A rich-text description to be displayed at the top of the field group|
+|Label|String(100)|Group title to be displayed to users|
+|Description|String(max)|A rich-text description to be displayed at the top of the group|
 |Order|Int|A number representing the order in which the group should be displayed|
-|Style|Enum|Sets the type of field group, determining how it would look like. Possible values:
+|Style|Enum|Sets the type of group, determining how it would look like. Possible values:
   - Tabs
   - Pills
   - Vertical Tabs
@@ -76,12 +100,14 @@ A field group can be displayed as:
 
 * crude.DataViewPanel
 
+Equivalent of Evolutility's =panel= element.
+
 Panels are used to visually group fields on the screen (in edit and view modes).
 
 |Column Name|Data Type|Description|
 |---+---+----|
 |PanelID|Auto Increment|Primary Key|
-|FieldGroupID|Foreign Key|References crude.DataViewFieldGroup|
+|GroupID|Foreign Key|References crude.DataViewPanelGroup|
 |Label|String(100)|The panel's title to be displayed to users|
 |Description|String(max)|A rich-text description to be displayed at the top of the panel|
 |Order|Int|A number representing the order in which the panel should be displayed|
@@ -89,6 +115,8 @@ Panels are used to visually group fields on the screen (in edit and view modes).
 |Optional|Boolean|Toggles whether to skip the panel from displaying, if every field contained is empty and optional (in View mode only).|
 
 * crude.DataViewField
+
+Equivalent of Evolutility's =field= element.
 
 The data view fields represent fields on the screen, and database columns at once. It is the most used element and the element with the most attributes. Database columns hidden to the user (like the primary key of the driving table) are not declared.
 
@@ -145,7 +173,7 @@ TBA (this page is work-in-progress):
 
 * crude.DataViewGridPanel
 
-Equivalent of Evolutility's "panel-details"
+Equivalent of Evolutility's =panel-details=
 
 * crude.DataViewGridPanelField
 
@@ -153,7 +181,7 @@ Fields collection within a grid panel
 
 * crude.DataViewQuery
 
-Equivalent of Evolutility's "Queries" also know as "Selections"
+Equivalent of Evolutility's =queries= also know as "Selections"
 
 * crude.DataViewAction
 
@@ -163,13 +191,13 @@ Equivalent of Evolutility's "Queries" also know as "Selections"
 
 * crude.Comment
 
-Equivalent of Evolutility's "EVOL_Comment"
+Equivalent of Evolutility's =EVOL_Comment=
 
 * crude.NavMenu
 
 * crude.NavMenuItem
 
-Equivalent of CRUDE-ASP's "Navigation".
+Equivalent of CRUDE-ASP's =Navigation=.
 
 * crude.User
 
