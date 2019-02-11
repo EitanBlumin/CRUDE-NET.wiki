@@ -152,7 +152,7 @@ The data view fields represent fields on the screen, and database columns at onc
 |FieldFormat|String(100)|Format for fields of type =boolean=, =date=, =datetime=, =time=, =decimal=, or =integer=. Examples: "$'#,##0.00", "YYYY-MM-DD"|
 |MaxLength|Int|Maximum number of characters allowed for the field (relevant to most field types)|
 |Height|Int|Height property for certain field types: =textarea=, =html=, =image= and multi-selection dropdown|
-|Width|Int|Width property (relevant to most field types)|
+|Width|Int|Width of the field, in percent (between 1 and 100)|
 |URLLabel|String(300)|Expression to be used as URL label for =url= field types|
 |URLPath|String(4000)|Expression to be used as URL path for =url= field types|
 |URLStyle|Enum|Sets how the URL link would look like. Relevant to =url= field types. Possible values:
@@ -217,7 +217,72 @@ Equivalent of Evolutility's =query= used within "Selections"
 
 * crude.DataViewAction
 
+Each dataview can have, in addition to its data displayed, also a set of customizable "action buttons".
+
+Action buttons could be placed either at the top of the page, and even be formatted as a hierarchical menu, or as contextual buttons per each row in the datatable (right next to the Edit/Clone/Delete buttons).
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|ActionID|Auto Increment|Primary Key|
+|ViewID|Foreign Key|References crude.DataView|
+|ActionType|Enum|Determines the type of action. Possible values:
+  - HTTP link
+  - DB SQL Command
+  - DB SQL Procedure
+|Label|String(100)|Text to be displayed as the button label|
+|Tooltip|String(200)|Tooltip to be displayed when hovering over this action button|
+|Description|String(max)|This is a rich-text to be displayed in the pop-up modal (relevant to parameterized)|
+|ActionOrder|Int|Number determining the order in which the action button will be displayed.|
+|Flags|Int|A bitwise multi-value field used for setting various toggles. Possible values:
+  - RequireConfirmation (Relevant to non-parameterized actions, determines whether to display confirmation modal before executing the action.)
+  - IsContextual (determines whether the action button shows up per each row instead of at the toolbar)
+  - OpenInNewWindow (relevant to HTTP links, determines whether to open in a new window)
+|ActionExpression|String(4000)|If ActionType is HTTP Link, this expression will be used as URL path. If ActionType is DB SQL Command, this expression will be used as the command to be executed. If ActionType is DB SQL Procedure, this expression will be used as the stored procedure name to be executed.|
+
 * crude.DataViewActionParameter
+
+Action parameters can be configured for all action types (HTTP Link, DB SQL Command, DB SQL Procedure).
+A modal dialog will be displayed for setting parameter values before execution, and/or use pre-configured "default" values.
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|ActionParameterID|Auto Increment|Primary Key|
+|ActionID|Foreign Key|References crude.DataViewAction|
+|ParamName|String(255)|System name of the parameter.|
+|ParamLabel|String(100)|The parameter label visible to users|
+|ParamHelp|String(4000)|Help text to be displayed under the parameter|
+|Tooltip|String(1000)|Tooltip text to be displayed when hovering over the parameter|
+|Placeholder|String(1000)|Expression to be used as placeholder|
+|ParamOrder|Int|Number representing the order in which this parameter will be displayed.|
+|ParamType|Enum|The type of the parameter as described in more details in [[#][field types]]. Possible values:
+  - boolean (yes/no)
+  - integer
+  - decimal
+  - text
+  - textarea
+  - date
+  - datetime
+  - time
+  - email
+  - phone
+  - password
+  - formula (hard-coded expression, must be read-only)
+  - html (Rich Text Format)
+  - image (Path to file)
+  - document (Path to file)
+  - dropdown (list of values)
+  - multi-selection dropdown (list of values)
+|ParamDefault|String(max)|Default value for the parameter|
+|ParamFormat|String(100)|Format for parameters of type =boolean=, =date=, =datetime=, =time=, =decimal=, or =integer=. Examples: "$'#,##0.00", "YYYY-MM-DD"|
+|MaxLength|Int|Maximum number of characters allowed for the parameter|
+|Height|Int|Height property for certain parameter types: =textarea=, =html=, =image= and multi-selection dropdown|
+|Width|Int|Width of the parameter, in percent (between 1 and 100)|
+|DBLOVConnectionString|String(200)|A connection string identifier name as configured in web.config's list of connection strings. To be used for displaying values for list of values parameter types (dropdown and multi-selection dropdown)|
+|DBLOVTable|String(300)|Name of driving table for list of values parameter types|
+|DBLOVValueColumn|String(255)|Name of the primary key column used as value for list of values parameter types|
+|DBLOVLabelColumn|String(255)|Name of the column used as label for list of values parameter types|
+|DBLOVGroupColumn|String(255)|Name of the column used as group label for list of values parameter types|
+|DBLOVAddition|String(1000)|SQL expression to be added to the end of the list of values SQL query, after the FROM expression. This can be used for adding =WHERE=, =GROUP BY=, =HAVING= and =ORDER BY= expressions. All in all, the list of values SQL query would be constructed like this: "SELECT =DBLOVValueColumn= AS lovvalue, =DBLOVLabelColumn= AS lovlabel, =DBLOVGroupColumn= AS lovgroup FROM =DBLOVTable= =DBLOVAddition="|
 
 * crude.DataViewChart
 
