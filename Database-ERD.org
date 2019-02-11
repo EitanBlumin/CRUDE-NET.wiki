@@ -152,7 +152,7 @@ The data view fields represent fields on the screen, and database columns at onc
 |Format|String(100)|Format for fields of type =boolean=, =date=, =datetime=, =time=, =decimal=, or =integer=. Examples: "$'#,##0.00", "YYYY-MM-DD"|
 |MaxLength|Int|Maximum number of characters allowed for the field (relevant to most field types)|
 |Height|Int|Height property for certain field types: =textarea=, =html=, =image= and multi-selection dropdown|
-|Width|Int|Width of the field, in percent (between 1 and 100)|
+|Width|Int|Width of the field in percentage of the Panel it belongs to.|
 |Flags|Int|A bitwise multi-value field used for setting various toggles. Possible values:
   - Required
   - Read Only
