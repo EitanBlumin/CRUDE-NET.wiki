@@ -47,8 +47,9 @@ SELECT ISNULL(@DataSource, 'Default') AS DataSource, @CMD AS Command, @Flags AS 
 The BL layer receives the DBConnectionString, SQL Command and the DataView Flags as input.
 It uses DBConnectionString to retrieve the actual connection string from web.config and then executes the SQL command against that connection string.
 
-*This page is work in progress.*
+**This page is work in progress.**
 
 TBA:
 
 - Advanced Search implementation
+- Workflow of display logic on client layer
