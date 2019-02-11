@@ -52,4 +52,3 @@ It uses DBConnectionString to retrieve the actual connection string from web.con
 TBA:
 
 - Advanced Search implementation
-- Implementation of stored procedure executions (SPSource, SPGetOne, etc.)
