@@ -140,4 +140,40 @@ The data view fields represent fields on the screen, and database columns at onc
 |DBLOVAddition|String(1000)|SQL expression to be added to the end of the list of values SQL query, after the FROM expression. This can be used for adding =WHERE=, =GROUP BY=, =HAVING= and =ORDER BY= expressions. All in all, the list of values SQL query would be constructed like this: "SELECT =DBLOVValueColumn= AS lovvalue, =DBLOVLabelColumn= AS lovlabel, =DBLOVGroupColumn= AS lovgroup FROM =DBLOVTable= =DBLOVAddition="|
 
 
-TBA (this page is work-in-progress)
+TBA (this page is work-in-progress):
+
+* crude.DataViewGridPanel
+
+Equivalent of Evolutility's "panel-details"
+
+* crude.DataViewGridPanelField
+
+Fields collection within a grid panel
+
+* crude.DataViewQuery
+
+Equivalent of Evolutility's "Queries" also know as "Selections"
+
+* crude.DataViewAction
+
+* crude.DataViewActionParameter
+
+* crude.DataViewChart
+
+* crude.Comment
+
+Equivalent of Evolutility's "EVOL_Comment"
+
+* crude.NavMenu
+
+* crude.NavMenuItem
+
+Equivalent of CRUDE-ASP's "Navigation".
+
+* crude.User
+
+* crude.Role
+
+* crude.UserRoles
+
+* crude.RolePermissions
