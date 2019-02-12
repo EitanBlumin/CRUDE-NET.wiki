@@ -321,7 +321,7 @@ Equivalent of CRUDE-ASP's =Navigation=.
 
 * crude.FilterOperator
 
-Based on the dynamic filters solution.
+Based on the [[https://github.com/EitanBlumin/DynamicFilters][dynamic filters]] solution.
 
 * crude.FieldType
 
