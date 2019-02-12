@@ -17,6 +17,7 @@ In this page:
 - [[#cruderole][crude.Role]]
 - [[#crudeuserroles][crude.UserRoles]]
 - [[#cruderolepermissions][crude.RolePermissions]]
+- [[#crudecustompage][crude.CustomPage]]
 
 * crude.DataView
 
@@ -313,3 +314,5 @@ Equivalent of CRUDE-ASP's =Navigation=.
 * crude.UserRoles
 
 * crude.RolePermissions
+
+* crude.CustomPage
