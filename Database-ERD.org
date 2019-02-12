@@ -18,6 +18,8 @@ In this page:
 - [[#crudeuserroles][crude.UserRoles]]
 - [[#cruderolepermissions][crude.RolePermissions]]
 - [[#crudecustompage][crude.CustomPage]]
+- [[#crudefilteroperator][crude.FilterOperator]]
+- [[#crudefieldtype][crude.FieldType]]
 
 * crude.DataView
 
@@ -316,3 +318,12 @@ Equivalent of CRUDE-ASP's =Navigation=.
 * crude.RolePermissions
 
 * crude.CustomPage
+
+* crude.FilterOperator
+
+Based on the dynamic filters solution.
+
+* crude.FieldType
+
+Shared lookup table between field types and parameter types.
+Will also define which filter operators are valid for which data types.
