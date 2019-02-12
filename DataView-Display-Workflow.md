@@ -53,3 +53,4 @@ TBA:
 
 - Advanced Search implementation
 - Workflow of display logic on client layer
+- Separation of list of values fields: query data and metadata separately and connect them using angular.
