@@ -321,9 +321,26 @@ Equivalent of CRUDE-ASP's =Navigation=.
 
 * crude.FilterOperator
 
-Based on the [[https://github.com/EitanBlumin/DynamicFilters][dynamic filters]] solution.
+Based on the [[/EitanBlumin/DynamicFilters][dynamic filters]] solution:
+
+https://github.com/EitanBlumin/DynamicFilters
+
+Defines a set of filter operators (equals, not equals, larger than, smaller than, in, contains, starts with...), whether they're a multi value operator or not, and their respective database expression template.
+
+For example, the template for "starts with" is:
+
+```
+{Column} LIKE {Parameter} + '%'
+```
+
+The template for "in" is:
+
+```
+{Column} IN (SELECT [value] FROM {Parameter})
+```
 
 * crude.FieldType
 
 Shared lookup table between field types and parameter types.
+
 Will also define which filter operators are valid for which data types.
