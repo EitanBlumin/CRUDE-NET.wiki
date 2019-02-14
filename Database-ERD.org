@@ -1,3 +1,5 @@
+/this page is work-in-progress/
+
 In this page:
 
 - [[#crudedataview][crude.DataView]]
@@ -177,9 +179,6 @@ The data view fields represent fields on the screen, and database columns at onc
 |DBLOVGroupColumn|String(255)|Name of the column used as group label for list of values field types|
 |DBLOVAddition|String(1000)|SQL expression to be added to the end of the list of values SQL query, after the FROM expression. This can be used for adding =WHERE=, =GROUP BY=, =HAVING= and =ORDER BY= expressions. All in all, the list of values SQL query would be constructed like this: "SELECT =DBLOVValueColumn= AS lovvalue, =DBLOVLabelColumn= AS lovlabel, =DBLOVGroupColumn= AS lovgroup FROM =DBLOVTable= =DBLOVAddition="|
 
-
-TBA (this page is work-in-progress):
-
 * crude.DataViewGridPanel
 
 Equivalent of Evolutility's =panel-details=
@@ -299,25 +298,74 @@ A modal dialog will be displayed for setting parameter values before execution, 
 
 * crude.DataViewChart
 
+Configures the set of charts that would be available for a data view.
+
+Defines the type of chart (line, area, pie, bubble, bars, etc.) and the various dimensions as needed (x, y, z) mapped to database columns or expressions.
+
 * crude.Comment
 
 Equivalent of Evolutility's =EVOL_Comment=
 
 * crude.NavMenu
 
+A logical group of navigation items, whose location in the site layout could be configured. For example: top navigation bar, side navigation bar, opposite side navigation bar, etc.
+
 * crude.NavMenuItem
 
 Equivalent of CRUDE-ASP's =Navigation=.
 
+Each navigation item would belong to a specific NavMenu.
+
 * crude.User
+
+Used for authentication, registration and profiles.
+Equivalent of evolutility's =EVOL_User=. Also comparable to aspnet_users.
+
+Passwords are saved as one-way hash values, with a salt randomly generated per each user/password.
 
 * crude.Role
 
+Various roles such as user, moderator, admin, and any other custom role.
+
 * crude.UserRoles
+
+Mapping between users and roles. A user must be mapped to at least one role in order to have any sort of permissions.
 
 * crude.RolePermissions
 
+Determines the permissions configured per each role, for each data view.
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|PermissionID|Auto increment|Primary key|
+|RoleID|Foreign key|References crude.Role|
+|ViewID|Foreign key|References crude.DataView|
+|GrantSet|Int|A bitwise multi value used for toggling for which operations the role is granted permission. Possible values:
+  - Create
+  - Read
+  - Update
+  - Delete
+  - Execute
+  - Charts
+  - Queries
+  - More (TBD)
+|DenySet|Int|A bitwise multi value used for toggling for which operations the role is denied permission. Possible values:
+  - Create
+  - Read
+  - Update
+  - Delete
+  - Execute
+  - Charts
+  - Queries
+  - More (TBD)
+
+For consideration: instead of using data views, do we create "user segments" to group several data views and other possible objects together, for which only one permissions record would be needed per role?
+
 * crude.CustomPage
+
+Custom pages are rich text format pages used as non data bound web pages.
+
+Theoretically, this entity may not be needed, if one was to create a data view without any data binding, instead only using the rich text format description of the data view.
 
 * crude.FilterOperator
 
@@ -343,4 +391,6 @@ The template for "in" is:
 
 Shared lookup table between field types and parameter types.
 
-Will also define which filter operators are valid for which data types.
+Will also define which filter operators are valid for which data types, and which types can be used by action parameters.
+
+Depending on whether this is possible in the programming language, this table may also contain information about how the data type may be implemented (various templates for the view layer, validations, etc.). If this is possible, it would allow us to very easily extend the list of data types.
