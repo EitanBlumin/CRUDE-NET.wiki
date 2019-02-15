@@ -81,7 +81,7 @@ The new file can then be saved under a new name, and a custom link would then po
 
 # 5. Configurable Recursive Navigation
 
-The navigation sidebar is fully configurable, including hierarchical links.
+The navigation sidebar would be fully configurable, including hierarchical links.
 
 Each link can either point to one of the forms, or to a custom URL.
 
@@ -95,8 +95,7 @@ A navigation link can be "activated" by more than one form (in case there are fo
 
 Example:
 
-[loadSideNav() recursive function in CRUDE-ASP](https://github.com/EitanBlumin/CRUDE-ASP/blob/master/src/AdminLTE/dist/asp/inc_header.asp#L231-L296)
-and [this recursive function in CRUDE-ASP footer to highlight the nav links](https://github.com/EitanBlumin/CRUDE-ASP/blob/master/src/AdminLTE/dist/asp/inc_footer_jscripts.asp#L79-L143).
+[loadSideNav() recursive function in CRUDE-ASP](https://github.com/EitanBlumin/CRUDE-ASP/blob/d5e69706a856cb69e6568ed084c123909d78f47f/src/AdminLTE/dist/asp/inc_footer_jscripts.asp#L103).
 
 Ideally, the interface to manage the navigation menu should be an interactive tree view with draggable nodes. For example: http://akveo.com/blur-admin-mint/#/components/tree
 
