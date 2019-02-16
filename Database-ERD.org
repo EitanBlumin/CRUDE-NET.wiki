@@ -56,19 +56,16 @@ Each record in this table represents a single data model / component, with a sin
   - First, Previous, Next and Last buttons
   - First and Last buttons, plus page numbers
 |DataTableActionButtonStyle|Enum|Sets how the action buttons of the component would look like. Possible values:
-  - Buttons - Icon and Text
-  - Buttons - Icon Only
-  - Buttons - Text Only
-  - Hyperlink - Icon and Text
-  - Hyperlink - Icon Only
-  - Hyperlink - Text Only
+  - Icon and Text
+  - Icon Only
+  - Text Only
 |Flags|Int|A bitwise multi-value field for various component toggles. Possible values:
   - Allow Edit
   - Allow Add
   - Allow Delete
   - Allow Clone
   - Enable Items List
-  - Enable Server-Side Search
+  - Enable Server-Side Search (advanced search)
   - Enable Quick-Search (toggles whether to allow quick free-text search on the table)
   - Show Info (toggles an info bar indicating how many rows out of what total are currently being showed)
   - Column Footers (toggles whether to show column headers at the bottom of the table as well)
@@ -76,6 +73,16 @@ Each record in this table represents a single data model / component, with a sin
   - Pagination (toggles whether to split records into pages based on page size)
   - Page Size Selection	(toggles whether to allow users to select how many rows per page)
   - Client-Side State Save (toggles saving a cookie in the client browser with the quick-search and paging info, which would be restored upon next visit to page)
+  - Server side processing datatable (for large data sets of more than 10k rows)
+|CSSTitle|String|CSS class for the page title. Default: "" (base h1 style)|
+|CSSDescription|String|CSS class for the page description. Default: "" (base p style)|
+|CSSTable|String|CSS class for the data table. Default: "table table-bordered table-striped table-hover"|
+|CSSAddBtn|String|CSS class for the "add" button. Default: "btn btn-primary"|
+|CSSEditBtn|String|CSS class for the "edit" button. Default: "btn btn-primary"|
+|CSSDeleteBtn|String|CSS class for the "delete" button. Default: "btn btn-danger"|
+|CSSCloneBtn|String|CSS class for the "clone" button. Default: "btn btn-primary"|
+|CSSSubmitBtn|String|CSS class for the "save" buttons. Default: "btn btn-success"|
+|CSSRow|String|CSS default class for the "TR" element of each table row. Default: "" (base TR styling). This styling will be overwritten by the DT_RowClass column, if such is returned.|
 
 * crude.DataViewPanelGroup
 
@@ -96,13 +103,14 @@ A group can be displayed as:
 |Label|String(100)|Group title to be displayed to users|
 |Description|String(max)|A rich-text description to be displayed at the top of the group|
 |Order|Int|A number representing the order in which the group should be displayed|
-|Style|Enum|Sets the type of group, determining how it would look like. Possible values:
+|Type|Enum|Sets the type of group, determining how it would look like. Possible values:
   - Tabs
   - Pills
   - Vertical Tabs
   - Vertical Pills
   - Accordion
   - Wizard Steps
+|CSSGroup|String|CSS class for the group element.|
 
 * crude.DataViewPanel
 
@@ -119,6 +127,7 @@ Panels are used to visually group fields on the screen (in edit and view modes).
 |Order|Int|A number representing the order in which the panel should be displayed|
 |Width|Int|A number between 1 and 100, representing in percents how much space the panel would take|
 |Optional|Boolean|Toggles whether to skip the panel from displaying, if every field contained is empty and optional (in View mode only).|
+|CSSPanel|String|CSS class for the panel element.|
 
 * crude.DataViewField
 
@@ -167,9 +176,7 @@ The data view fields represent fields on the screen, and database columns at onc
   - Allow in Advanced Search
 |URLLabel|String(300)|Expression to be used as URL label for =url= field types|
 |URLPath|String(4000)|Expression to be used as URL path for =url= field types|
-|URLStyle|Enum|Sets how the URL link would look like. Relevant to =url= field types. Possible values:
-  - Hyperlink
-  - Button
+|CSSInCell|Enum|Sets how the field would look like in the data table. Default value: "" which means base styling, and in case of =url= field types default is: "btn btn-primary".|
 |DBColumn|String(255)|Database source column (SQL name) for the field|
 |DBColumnImage|String(255)|Optional database column (SQL name) containing the filename of the image to display for this field.|
 |DBColumnGlyph|String(255)|Optional database column (SQL name) containing the CSS class name to use as a glyph for this field.|
