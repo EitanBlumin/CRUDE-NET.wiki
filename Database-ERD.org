@@ -260,6 +260,8 @@ Action buttons could be placed either at the top of the page, and even be format
   - Is Contextual (determines whether the action button shows up per each row instead of at the toolbar)
   - Open In New Window (relevant to HTTP links, determines whether to open in a new window)
 |ActionExpression|String(4000)|If ActionType is HTTP Link, this expression will be used as URL path. If ActionType is DB SQL Command, this expression will be used as the command to be executed. If ActionType is DB SQL Procedure, this expression will be used as the stored procedure name to be executed.|
+|CSSGlyph|String|CSS class name for this button's glyph icon. Example: "fas fa-globe". Default: "" (no icon)|
+|CSSBtn|String|CSS class name for the button element. Default: "btn btn-primary".|
 
 * crude.DataViewActionParameter
 
@@ -302,6 +304,7 @@ A modal dialog will be displayed for setting parameter values before execution, 
   - Required
   - Read Only
   - Hidden
+|CSSLabel|String|CSS class name for this parameter's label. Default: "" (base styling of label element)|
 |DBLOVConnectionString|String(200)|A connection string identifier name as configured in web.config's list of connection strings. To be used for displaying values for list of values parameter types (dropdown and multi-selection dropdown)|
 |DBLOVTable|String(300)|Name of driving table for list of values parameter types|
 |DBLOVValueColumn|String(255)|Name of the primary key column used as value for list of values parameter types|
