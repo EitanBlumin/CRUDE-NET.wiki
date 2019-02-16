@@ -81,7 +81,7 @@ Each record in this table represents a single data model / component, with a sin
 |CSSEditBtn|String|CSS class for the "edit" button. Default: "btn btn-primary"|
 |CSSDeleteBtn|String|CSS class for the "delete" button. Default: "btn btn-danger"|
 |CSSCloneBtn|String|CSS class for the "clone" button. Default: "btn btn-primary"|
-|CSSSubmitBtn|String|CSS class for the "save" buttons. Default: "btn btn-success"|
+|CSSSaveBtn|String|CSS class for the "save" buttons. Default: "btn btn-success"|
 |CSSRow|String|CSS default class for the "TR" element of each table row. Default: "" (base TR styling). This styling will be overwritten by the DT_RowClass column, if such is returned.|
 
 * crude.DataViewPanelGroup
@@ -176,10 +176,14 @@ The data view fields represent fields on the screen, and database columns at onc
   - Allow in Advanced Search
 |URLLabel|String(300)|Expression to be used as URL label for =url= field types|
 |URLPath|String(4000)|Expression to be used as URL path for =url= field types|
+|CSSViewLabel|String|CSS class for this field's label element while viewing a single item. Default: "" (base styling of text)|
+|CSSEditLabel|String|CSS class for this field's label element while editing or adding a single item. Default: "" (base styling of label element)|
 |CSSInCell|Enum|Sets how the field would look like in the data table. Default value: "" which means base styling, and in case of =url= field types default is: "btn btn-primary".|
+|CSSColumnLabel|String|CSS class for this field's column element in the data table. Default: "" (base styling of th element)|
 |DBColumn|String(255)|Database source column (SQL name) for the field|
 |DBColumnImage|String(255)|Optional database column (SQL name) containing the filename of the image to display for this field.|
 |DBColumnGlyph|String(255)|Optional database column (SQL name) containing the CSS class name to use as a glyph for this field.|
+|DBDTRowClassColumn|String (255)|Optional database column (SQL name) containing the CSS class name to be used as DT_RowClass which sets the class of the TR element. Example value: "table-success".|
 |DBLOVConnectionString|String(200)|A connection string identifier name as configured in web.config's list of connection strings. To be used for displaying values for list of values field types (dropdown and multi-selection dropdown)|
 |DBLOVTable|String(300)|Name of driving table for list of values field types|
 |DBLOVValueColumn|String(255)|Name of the primary key column used as value for list of values field types|
