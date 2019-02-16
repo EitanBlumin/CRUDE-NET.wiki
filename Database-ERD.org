@@ -32,6 +32,7 @@ Each record in this table represents a single data model / component, with a sin
 |Column Name|Data Type|Description|
 |---+---+----|
 |ViewId|Auto Increment|Primary Key|
+|ControllerName|String(100)|A unique name to be used as a route to this module's controller. Must be small case in English, without spaces or special characters. Will be used in routing, simplifying URLs. For example: "http://<myportaladdress>/customers" would be a URL for a data view with "customers" as controller name.|
 |Title|String(100)|Used as page title|
 |Description|String(max)|Rich free-text displayed on the main component page|
 |Entity|String(100)|User's object name for the database object. For example: "contact". Default value: "item"|
