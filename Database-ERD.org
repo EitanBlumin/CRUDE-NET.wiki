@@ -194,6 +194,7 @@ The screenshot below shows an order. The master is composed of 3 panels, one pan
 |GridPanelID|Auto Increment|Primary Key|
 |PanelID|Foreign Key|References crude.DataViewPanel. Used for determining position of the grid in the screen.|
 |ViewID|Foreign Key|References crude.DataView. Used for configuring the DB table source and fields.|
+|DBFKColumn|String(255)|Sets the database column name in the child data view which would serve as a foreign key to the master data view's primary key column. This column would be automatically filtered while displaying the grid, and it would automatically be filled when adding new records in the grid.|
 |Flags|Int|A bitwise multi-value field for setting various toggles. Possible values TBD (for future use)|
 
 * crude.DataViewQueryGroup
