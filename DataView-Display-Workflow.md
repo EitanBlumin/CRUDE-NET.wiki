@@ -1,3 +1,5 @@
+> **NOTE: this page is work-in-progress and is subject to change frequently**
+
 Since a Data View's data can come from a different connection string than that of the CRUDE Portal database itself, the way data is queried is done in a two-step methodology, where the portal BL layer serves as the "middle man" between the Crude Portal DB, and the Data Source DB.
 
 Connection strings are saved in the portal's web.config file, and can be edited either directly or using the standard IIS management console (for added security).
