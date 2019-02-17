@@ -107,6 +107,7 @@ Equivalent of Evolutility's =tab= element.
 Panel Groups are used to divide a page into several "pseudo-pages" that would contain different sets of panels displayed separately. A panel group contains one or more panels and fields.
 A group can be displayed as:
 
+- Nav Items
 - Tabs
 - Pill Tabs
 - Accordion
@@ -123,11 +124,14 @@ A group can be displayed as:
 |Type|Enum|Sets the type of group, determining how it would look like. Possible values:
   - Tabs
   - Pills
+  - Nav Items
   - Vertical Tabs
   - Vertical Pills
+  - Vertical Nav Items
   - Accordion
   - Wizard Steps
 |CSSGroup|String|CSS class for the group element.|
+|EnableScrollSpy|Boolean|Relevant to horizontal and vertical pills and nav items only. Shows all panel groups in the same page, and enables a [[https://startbootstrap.com/templates/scrolling-nav/][ScrollSpy]] control for navigation.|
 
 * crude.DataViewPanel
 
