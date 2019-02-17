@@ -30,7 +30,7 @@ In this page:
 
 Equivalent of Evolutility's =form= element.
 
-Each record in this table represents a single data model / component, with a single underlying database source (either a table/view or a stored procedure).
+Each record in this table represents a single data model, with a single underlying database source (either a table/view or a stored procedure).
 
 |Column Name|Data Type|Description|
 |---+---+----|
