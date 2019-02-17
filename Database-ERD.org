@@ -13,13 +13,14 @@ In this page:
 - [[#crudedataviewactionparameter][crude.DataViewActionParameter]]
 - [[#crudedataviewchart][crude.DataViewChart]]
 - [[#crudecomment][crude.Comment]]
-- [[#crudenavmenu][crude.NavMenu]]
-- [[#crudenavmenuitem][crude.NavMenuItem]]
 - [[#crudeuser][crude.User]]
 - [[#cruderole][crude.Role]]
+- [[#crudepermissionsegment][crude.PermissionSegment]]
 - [[#crudeuserroles][crude.UserRoles]]
 - [[#cruderolepermissions][crude.RolePermissions]]
 - [[#crudecustompage][crude.CustomPage]]
+- [[#crudenavmenu][crude.NavMenu]]
+- [[#crudenavmenuitem][crude.NavMenuItem]]
 - [[#crudefilteroperator][crude.FilterOperator]]
 - [[#crudefieldtype][crude.FieldType]]
 
@@ -32,6 +33,7 @@ Each record in this table represents a single data model / component, with a sin
 |Column Name|Data Type|Description|
 |---+---+----|
 |ViewId|Auto Increment|Primary Key|
+|PermissionSegmentId|Foreign Key|References crude.PermissionSegment|
 |ControllerName|String(100)|A unique name to be used as a route to this module's controller. Must be small case in English, without spaces or special characters. Will be used in routing, simplifying URLs. For example: "http://<myportaladdress>/customers" would be a URL for a data view with "customers" as controller name.|
 |Title|String(100)|Used as page title|
 |Description|String(max)|Rich free-text displayed on the main component page|
@@ -47,15 +49,15 @@ Each record in this table represents a single data model / component, with a sin
 |SPGetOne|String(300)|Name of stored procedure for retrieving details of a single record. Expected parameters: @ItemID, @UserID.
 |SPDelete|String(300)|Name of the stored procedure for deleting records. Expected parameters: @ItemID, @UserId.|
 |SPModify|String(300)|Name of the stored procedure for updating or inserting records. Expected parameters: @ItemID (null if inserting), @UserID, @Field1, @Field2, etc... (one parameter per each editable field, ordered).|
-|DataTableDefaultPageSize|Int|Sets the default number of records per page. Ignored if pagination is disabled.|
-|DataTablePagingStyle|Enum|Sets how pagination buttons would look like. Ignored if pagination is disabled. Possible values:
+|DTDefaultPageSize|Int|Sets the default number of records per page. Ignored if pagination is disabled.|
+|DTPagingStyle|Enum|Sets how pagination buttons would look like. Ignored if pagination is disabled ([[https://datatables.net/reference/option/pagingType][more info]]). Possible values:
   - First, Previous, Next and Last buttons, plus page numbers
   - Previous and Next buttons, plus page numbers
   - Previous and Next buttons only
   - Page number buttons only
   - First, Previous, Next and Last buttons
   - First and Last buttons, plus page numbers
-|DataTableActionButtonStyle|Enum|Sets how the action buttons of the component would look like. Possible values:
+|DTActionButtonStyle|Enum|Sets how the action buttons of the component would look like. Possible values:
   - Icon and Text
   - Icon Only
   - Text Only
@@ -64,16 +66,26 @@ Each record in this table represents a single data model / component, with a sin
   - Allow Add
   - Allow Delete
   - Allow Clone
-  - Enable Items List
+  - Enable Items List (datatable)
   - Enable Server-Side Search (advanced search)
   - Enable Quick-Search (toggles whether to allow quick free-text search on the table)
-  - Show Info (toggles an info bar indicating how many rows out of what total are currently being showed)
+  - Show Info (toggles an info bar indicating how many rows out of what total are currently being showed) ([[https://datatables.net/reference/option/info][more info]])
   - Column Footers (toggles whether to show column headers at the bottom of the table as well)
-  - Sortable Columns (toggles whether to allow users to dynamically sort columns)
-  - Pagination (toggles whether to split records into pages based on page size)
-  - Page Size Selection	(toggles whether to allow users to select how many rows per page)
-  - Client-Side State Save (toggles saving a cookie in the client browser with the quick-search and paging info, which would be restored upon next visit to page)
-  - Server side processing datatable (for large data sets of more than 10k rows)
+  - Sortable Columns (toggles whether to allow users to dynamically sort columns) ([[https://datatables.net/reference/option/ordering][more info]])
+  - Pagination (toggles whether to split records into pages based on page size) ([[https://datatables.net/reference/option/paging][more info]])
+  - Page Size Selection	([[https://datatables.net/reference/option/lengthChange][more info]])
+  - Client-Side State Save ([[https://datatables.net/examples/basic_init/state_save.html][more info]])
+  - Optimize for large data sets (enables server side processing) ([[https://datatables.net/manual/server-side][more info]])
+  - Show "Copy to Clipboard" button ([[https://datatables.net/reference/button/copy][more info]])
+  - Show "Export to CSV" button ([[https://datatables.net/reference/button/csv][more info]])
+  - Show "Export to Excel" button ([[https://datatables.net/reference/button/excel][more info]])
+  - Show "Export to PDF" button ([[https://datatables.net/reference/button/pdf][more info]])
+  - Show "Print" button ([[https://datatables.net/reference/button/print][more info]])
+  - Show "Columns Toggle" button ([[https://datatables.net/reference/button/columnsToggle][more info]])
+  - Enable Row Details ([[https://datatables.net/examples/server_side/row_details.html][more info]])
+  - Enable Row Selection (allows bulk actions on selected rows) ([[https://datatables.net/extensions/select][more info]])
+  - Enable Fixed Headers ([[https://datatables.net/extensions/fixedheader/][more info]])
+  - Enable Scroller ([[https://datatables.net/extensions/scroller][more info]])
 |CSSTitle|String|CSS class for the page title. Default: "" (base h1 style)|
 |CSSDescription|String|CSS class for the page description. Default: "" (base p style)|
 |CSSTable|String|CSS class for the data table. Default: "table table-bordered table-striped table-hover"|
@@ -82,6 +94,7 @@ Each record in this table represents a single data model / component, with a sin
 |CSSDeleteBtn|String|CSS class for the "delete" button. Default: "btn btn-danger"|
 |CSSCloneBtn|String|CSS class for the "clone" button. Default: "btn btn-primary"|
 |CSSSaveBtn|String|CSS class for the "save" buttons. Default: "btn btn-success"|
+|CSSCancelBtn|String|CSS class for the "cancel" button. Default: "btn btn-default"|
 |CSSRow|String|CSS default class for the "TR" element of each table row. Default: "" (base TR styling). This styling will be overwritten by the DT_RowClass column, if such is returned.|
 |DBDTRowClassColumn|String (255)|Optional database column (SQL name) containing the CSS class name to be used as DT_RowClass which sets the class of the TR element. Example value: "table-success".|
 
@@ -101,6 +114,7 @@ A group can be displayed as:
 |---+---+----|
 |GroupID|Auto Increment|Primary Key|
 |ViewID|Foreign Key|References crude.DataView|
+|PermissionSegmentID|Foreign Key|References crude.PermissionSegment. Default: Same as that of the DataView.|
 |Label|String(100)|Group title to be displayed to users|
 |Description|String(max)|A rich-text description to be displayed at the top of the group|
 |Order|Int|A number representing the order in which the group should be displayed|
@@ -127,7 +141,10 @@ Panels are used to visually group fields on the screen (in edit and view modes).
 |Description|String(max)|A rich-text description to be displayed at the top of the panel|
 |Order|Int|A number representing the order in which the panel should be displayed|
 |Width|Int|A number between 1 and 100, representing in percents how much space the panel would take|
-|Optional|Boolean|Toggles whether to skip the panel from displaying, if every field contained is empty and optional (in View mode only).|
+|Flags|Int|A bitwise multi-value field for various toggles. Possible options:
+  - Optional (whether to skip the panel from displaying, if every field contained is empty and optional. In View mode only).
+  - Collapsible (whether to allow users to collapse/expand this panel)
+  - Closed By Default (if this panel is collapsible, enabling this will make it collapsed by default)
 |CSSPanel|String|CSS class for the panel element.|
 
 * crude.DataViewField
@@ -169,13 +186,15 @@ The data view fields represent fields on the screen, and database columns at onc
 |MaxLength|Int|Maximum number of characters allowed for the field (relevant to most field types)|
 |Height|Int|Height property for certain field types: =textarea=, =html=, =image= and multi-selection dropdown|
 |Width|Int|Width of the field in percentage of the Panel it belongs to.|
-|Flags|Int|A bitwise multi-value field used for setting various toggles. Possible values:
+|Flags|Int|A bitwise multi-value field used for setting various toggles. Possible options:
   - Required
   - Read Only
   - Show in Form
   - Show in Items List
-  - Allow in quick search
+  - Show in View
+  - Allow in Quick Search
   - Allow in Advanced Search
+  - Sortable
 |URLLabel|String(300)|Expression to be used as URL label for =url= field types|
 |URLPath|String(4000)|Expression to be used as URL path for =url= field types|
 |CSSViewLabel|String|CSS class for this field's label element while viewing a single item. Default: "" (base styling of text)|
@@ -209,7 +228,7 @@ The screenshot below shows an order. The master is composed of 3 panels, one pan
 |PanelID|Foreign Key|References crude.DataViewPanel. Used for determining position of the grid in the screen.|
 |ViewID|Foreign Key|References crude.DataView. Used for configuring the DB table source and fields.|
 |DBFKColumn|String(255)|Sets the database column name in the child data view which would serve as a foreign key to the master data view's primary key column. This column would be automatically filtered while displaying the grid, and it would automatically be filled when adding new records in the grid.|
-|Flags|Int|A bitwise multi-value field for setting various toggles. Possible values TBD (for future use)|
+|Flags|Int|A bitwise multi-value field for setting various toggles. Possible options TBD (for future use)|
 
 * crude.DataViewQueryGroup
 
@@ -248,20 +267,27 @@ Action buttons could be placed either at the top of the page, and even be format
 |---+---+----|
 |ActionID|Auto Increment|Primary Key|
 |ViewID|Foreign Key|References crude.DataView|
+|PermissionSegmentID|Foreign Key|References crude.PermissionSegment. Default: Same as the PermissionSegmentID of the DataView|
+|ParentActionID|Foreign Key|References crude.DataViewAction (recursive)|
 |ActionType|Enum|Determines the type of action. Possible values:
   - HTTP link
   - DB SQL Command
   - DB SQL Procedure
+  - DataTable Javascript Function
 |Label|String(100)|Text to be displayed as the button label|
 |Tooltip|String(200)|Tooltip to be displayed when hovering over this action button|
 |Description|String(max)|This is a rich-text to be displayed in the pop-up modal (relevant to parameterized)|
 |ButtonStyle|String(100)|A CSS class name to be used as the =a= element's =class= attribute.|
 |ActionOrder|Int|Number determining the order in which the action button will be displayed.|
 |Flags|Int|A bitwise multi-value field used for setting various toggles. Possible values:
-  - Require Confirmation (Relevant to non-parameterized actions, determines whether to display confirmation modal before executing the action.)
-  - Is Contextual (determines whether the action button shows up per each row instead of at the toolbar)
+  - Require Confirmation (determines whether to display confirmation modal before executing the action)
+  - Contextual (determines whether the action button shows up per each row instead of at the toolbar)
   - Open In New Window (relevant to HTTP links, determines whether to open in a new window)
-|ActionExpression|String(4000)|If ActionType is HTTP Link, this expression will be used as URL path. If ActionType is DB SQL Command, this expression will be used as the command to be executed. If ActionType is DB SQL Procedure, this expression will be used as the stored procedure name to be executed.|
+|ActionExpression|String(4000)|Determines the behavior of this action.
+  - If ActionType is HTTP Link, this expression will be used as URL path.
+  - If ActionType is DB SQL Command, this expression will be used as the command to be executed.
+  - If ActionType is DB SQL Procedure, this expression will be used as the stored procedure name to be executed.
+  - If ActionType is DataTable Javascript Function, this expression will be used as the Javascript function body ([[https://datatables.net/extensions/buttons/custom][more info]])|
 |CSSGlyph|String|CSS class name for this button's glyph icon. Example: "fas fa-globe". Default: "" (no icon)|
 |CSSBtn|String|CSS class name for the button element. Default: "btn btn-primary".|
 
@@ -320,19 +346,13 @@ Configures the set of charts that would be available for a data view.
 
 Defines the type of chart (line, area, pie, bubble, bars, etc.) and the various dimensions as needed (x, y, z) mapped to database columns or expressions.
 
+TBA
+
 * crude.Comment
 
 Equivalent of Evolutility's =EVOL_Comment=
 
-* crude.NavMenu
-
-A logical group of navigation items, whose location in the site layout could be configured. For example: top navigation bar, side navigation bar, opposite side navigation bar, etc.
-
-* crude.NavMenuItem
-
-Equivalent of CRUDE-ASP's =Navigation=.
-
-Each navigation item would belong to a specific NavMenu.
+TBA
 
 * crude.User
 
@@ -341,24 +361,37 @@ Equivalent of evolutility's =EVOL_User=. Also comparable to aspnet_users.
 
 Passwords are saved as one-way hash values, with a salt randomly generated per each user/password.
 
+TBA
+
 * crude.Role
 
 Various roles such as user, moderator, admin, and any other custom role.
+
+TBA
+
+* crude.PermissionSegment
+
+A logical group of site objects and sections (i.e. data views, navigation menus, etc.) to be used for setting permissions.
+
+TBA
 
 * crude.UserRoles
 
 Mapping between users and roles. A user must be mapped to at least one role in order to have any sort of permissions.
 
+TBA
+
 * crude.RolePermissions
 
-Determines the permissions configured per each role, for each data view.
+Determines the permissions configured per each role, for each permission segment.
 
 |Column Name|Data Type|Description|
 |---+---+----|
 |PermissionID|Auto increment|Primary key|
 |RoleID|Foreign key|References crude.Role|
-|ViewID|Foreign key|References crude.DataView|
+|SegmentID|Foreign key|References crude.PermissionSegment|
 |GrantSet|Int|A bitwise multi value used for toggling for which operations the role is granted permission. Possible values:
+  - View
   - Create
   - Read
   - Update
@@ -368,6 +401,7 @@ Determines the permissions configured per each role, for each data view.
   - Queries
   - More (TBD)
 |DenySet|Int|A bitwise multi value used for toggling for which operations the role is denied permission. Possible values:
+  - View
   - Create
   - Read
   - Update
@@ -377,13 +411,56 @@ Determines the permissions configured per each role, for each data view.
   - Queries
   - More (TBD)
 
-For consideration: instead of using data views, do we create "user segments" to group several data views and other possible objects together, for which only one permissions record would be needed per role?
-
 * crude.CustomPage
 
 Custom pages are rich text format pages used as non data bound web pages.
 
 Theoretically, this entity may not be needed, if one was to create a data view without any data binding, instead only using the rich text format description of the data view.
+
+TBA
+
+* crude.NavMenu
+
+A logical group of navigation items, whose location in the site layout could be configured. For example: top navigation bar, side navigation bar, opposite side navigation bar, etc.
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|MenuId|Auto Increment|Primary Key|
+|PermissionSegmentId|Foreign Key|References crude.PermissionSegment|
+|MenuName|String(100)|Logical name for the menu (internal name, not displayed to visitors)|
+|Title|String(100)|Header for the menu to be displayed to visitors (optional)|
+|MenuLocation|Enum|Sets the location of the menu in the site's layout. Possible options:
+  - Side Bar
+  - Top Bar
+  - Opposite Side Bar
+|MenuOrder|Int|Number used for determining this menu's sort order, if there's more than one menu in the same location.|
+
+* crude.NavMenuItem
+
+Equivalent of CRUDE-ASP's =Navigation=.
+
+Each navigation item would belong to a specific NavMenu.
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|NavID|Auto Increment|Primary Key|
+|MenuID|Foreign Key|References crude.NavMenu|
+|ParentNavId|Foreign Key|References crude.NavMenuItem (recursive)|
+|Label|String(100)|Item text to be displayed to users|
+|NavOrder|Int|Number determining the sorting order of the menu items|
+|Glyph|String|CSS class name used as a glyph icon for this menu item. Example: "fa fa-folder"|
+|Tooltip|String(100)|Text to be shown as tooltip when hovering over this menu item|
+|NavUri|String(1000)|A specific URL to be opened by clicking this menu item. If points to a local page in the portal, that would be automatically detected and the menu item would be highlighted when its corresponding page is opened.|
+|ViewID|Foreign Key|References crude.DataView. If set, will open the specific data view.|
+|PageID|Foreign Key|References crude.CustomPage. If set, will open the specific custom page.|
+|OpenUriInIFRAME|Boolean|Determines whether to open this menu item's target inside an IFRAME element.|
+
+The NavUri, ViewID and PageID fields are all optional, and are mutually exclusive.
+
+If more than one is set anyway, the one chosen will be based on the following priority order: NavUri, ViewID, PageID.
+
+In either case, if this menu item is also the parent of another menu item, no link will be created for this item.
+Instead, it will serve exclusively as a parent tree node (if in side bar) or a dropdown menu (if in top bar), clicking which would show or hide its sub-nodes.
 
 * crude.FilterOperator
 
@@ -405,6 +482,8 @@ The template for "in" is:
 {Column} IN (SELECT [value] FROM {Parameter})
 ```
 
+TBA
+
 * crude.FieldType
 
 Shared lookup table between field types and parameter types.
@@ -412,3 +491,5 @@ Shared lookup table between field types and parameter types.
 Will also define which filter operators are valid for which data types, and which types can be used by action parameters.
 
 Depending on whether this is possible in the programming language, this table may also contain information about how the data type may be implemented (various templates for the view layer, validations, etc.). If this is possible, it would allow us to very easily extend the list of data types.
+
+TBA
