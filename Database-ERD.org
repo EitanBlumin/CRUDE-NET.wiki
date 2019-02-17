@@ -1,4 +1,6 @@
-/this page is work-in-progress/
+#+BEGIN_QUOTE
+*NOTE: this page is work-in-progress*
+#+END_QUOTE
 
 In this page:
 
