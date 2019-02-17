@@ -94,6 +94,22 @@ This would be thanks to the generic implementation of the portal's field types. 
     - tablecell.cshtml (determines how the field type be implemented as a datatable cell)
     - actionparam.cshtml (determines how the field type be implemented as an action parameter)
 
+The files will be located in a folder structure such as this:
+
+- site root
+  - types
+    - int
+      - view.cshtml
+      - edit.cshtml
+      - ...
+    - text
+      - view.cshtml
+      - edit.cshtml
+      - ...
+    - money
+      - ...
+    - ...
+
 Example: [CRUDBooster similar implementation idea](https://github.com/crocodic-studio/crudbooster/tree/master/src/views/form/type_components).
 
 TBA
