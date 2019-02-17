@@ -194,6 +194,7 @@ The data view fields represent fields on the screen, and database columns at onc
   - Show in Form
   - Show in Items List
   - Show in View
+  - Show in Data Table Details Row (if enabled)
   - Allow in Quick Search
   - Allow in Advanced Search
   - Sortable
@@ -289,7 +290,7 @@ Action buttons could be placed either at the top of the page, and even be format
   - If ActionType is HTTP Link, this expression will be used as URL path.
   - If ActionType is DB SQL Command, this expression will be used as the command to be executed.
   - If ActionType is DB SQL Procedure, this expression will be used as the stored procedure name to be executed.
-  - If ActionType is DataTable Javascript Function, this expression will be used as the Javascript function body ([[https://datatables.net/extensions/buttons/custom][more info]])|
+  - If ActionType is DataTable Javascript Function, this expression will be used as the Javascript function body ([[https://datatables.net/extensions/buttons/custom][more info]])
 |CSSGlyph|String|CSS class name for this button's glyph icon. Example: "fas fa-globe". Default: "" (no icon)|
 |CSSBtn|String|CSS class name for the button element. Default: "btn btn-primary".|
 
