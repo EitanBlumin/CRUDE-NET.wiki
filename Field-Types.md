@@ -20,7 +20,7 @@ In this page:
 - [document](#-document)
 - [dropdown](#-dropdown-multi-selection-dropdown)
 - [multi-selection dropdown](#-dropdown-multi-selection-dropdown)
-- [Custom Field Types](#customfieldtypes)
+- [Custom Field Types](#custom-field-types)
 
 # ![boolean](http://www.evolutility.org/PixEvo/dico/ft-bool.gif) boolean
 
