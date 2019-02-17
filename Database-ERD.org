@@ -489,10 +489,12 @@ TBA
 
 * crude.FieldType
 
-Shared lookup table between field types and parameter types.
+Shared lookup table between [[Field-Types][field types]] and parameter types.
 
 Will also define which filter operators are valid for which data types, and which types can be used by action parameters.
 
 Depending on whether this is possible in the programming language, this table may also contain information about how the data type may be implemented (various templates for the view layer, validations, etc.). If this is possible, it would allow us to very easily extend the list of data types.
+
+[[Field-Types#custom-field-types][More info about custom field types]].
 
 TBA
