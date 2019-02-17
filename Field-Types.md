@@ -96,17 +96,17 @@ This would be thanks to the generic implementation of the portal's field types. 
 
 The files will be located in a folder structure such as this:
 
-- site root
-  - types
-    - int
+- site root/
+  - types/
+    - int/
       - view.cshtml
       - edit.cshtml
       - ...
-    - text
+    - text/
       - view.cshtml
       - edit.cshtml
       - ...
-    - money
+    - money/
       - ...
     - ...
 
