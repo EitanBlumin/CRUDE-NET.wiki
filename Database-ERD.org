@@ -99,6 +99,18 @@ Each record in this table represents a single data model, with a single underlyi
 |CSSCancelBtn|String|CSS class for the "cancel" button. Default: "btn btn-default"|
 |CSSRow|String|CSS default class for the "TR" element of each table row. Default: "" (base TR styling). This styling will be overwritten by the DT_RowClass column, if such is returned.|
 |DBDTRowClassColumn|String (255)|Optional database column (SQL name) containing the CSS class name to be used as DT_RowClass which sets the class of the TR element. Example value: "table-success".|
+|PanelGroupsType|Enum|Sets the type of panel groups, determining how they would look like. Possible values:
+  - Tabs
+  - Pills
+  - Nav Items
+  - Vertical Tabs
+  - Vertical Pills
+  - Vertical Nav Items
+  - Accordion
+  - Wizard Steps
+|PanelGroupFlags|Int|A bitwise multi-value field for various toggles. Possible options:
+  - Enable Scroll Spy (Relevant to horizontal and vertical pills and nav items only. Shows all panel groups in the same page, and enables a [[https://startbootstrap.com/templates/scrolling-nav/][ScrollSpy]] control for navigation.)
+  - Fixed Menu (if enabled, the panel group menu will be fixed on screen, serving as another navbar)
 
 * crude.DataViewPanelGroup
 
@@ -121,17 +133,7 @@ A group can be displayed as:
 |Label|String(100)|Group title to be displayed to users|
 |Description|String(max)|A rich-text description to be displayed at the top of the group|
 |Order|Int|A number representing the order in which the group should be displayed|
-|Type|Enum|Sets the type of group, determining how it would look like. Possible values:
-  - Tabs
-  - Pills
-  - Nav Items
-  - Vertical Tabs
-  - Vertical Pills
-  - Vertical Nav Items
-  - Accordion
-  - Wizard Steps
 |CSSGroup|String|CSS class for the group element.|
-|EnableScrollSpy|Boolean|Relevant to horizontal and vertical pills and nav items only. Shows all panel groups in the same page, and enables a [[https://startbootstrap.com/templates/scrolling-nav/][ScrollSpy]] control for navigation.|
 
 * crude.DataViewPanel
 
