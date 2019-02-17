@@ -89,10 +89,10 @@ This would be thanks to the generic implementation of the portal's field types. 
 
 1. Each field type would have a record in the database table ([more info](Database-ERD#crudefieldtype))
 2. Each field type would use several "partial" cshtml files which would determine its behavior:
-  - view.cshtml (determines how the field type be implemented in the View component)
-  - edit.cshtml (determines how the field type be implemented in the Edit component)
-  - tablecell.cshtml (determines how the field type be implemented as a datatable cell)
-  - actionparam.cshtml (determines how the field type be implemented as an action parameter)
+    - view.cshtml (determines how the field type be implemented in the View component)
+    - edit.cshtml (determines how the field type be implemented in the Edit component)
+    - tablecell.cshtml (determines how the field type be implemented as a datatable cell)
+    - actionparam.cshtml (determines how the field type be implemented as an action parameter)
 
 Example: [CRUDBooster similar implementation idea](https://github.com/crocodic-studio/crudbooster/tree/master/src/views/form/type_components).
 
