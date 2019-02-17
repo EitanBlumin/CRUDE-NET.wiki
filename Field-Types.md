@@ -1,3 +1,5 @@
+> **NOTE: this page is work-in-progress and is subject to change frequently**
+
 In this page:
 
 - [boolean](#-boolean)
@@ -18,7 +20,7 @@ In this page:
 - [document](#-document)
 - [dropdown](#-dropdown-multi-selection-dropdown)
 - [multi-selection dropdown](#-dropdown-multi-selection-dropdown)
-
+- [Custom Field Types](#customfieldtypes)
 
 # ![boolean](http://www.evolutility.org/PixEvo/dico/ft-bool.gif) boolean
 
@@ -78,3 +80,20 @@ Lists of values are choices of values displayed as drop-down lists in edit mode 
 
 Multi-selection dropdown lets you select more than one value from the list of values.
 The list of selected values will be saved as a comma-separated list (for example: "1, 3, 15, 12"). Therefore the corresponding DBColumn data type should be varchar or nvarchar.
+
+# Custom Field Types
+
+It would be possible to relatively easily extend CRUDE's functionality by creating new, custom field types.
+
+This would be thanks to the generic implementation of the portal's field types. Specifically:
+
+1. Each field type would have a record in the database table ([more info](Database-ERD#crudefieldtype))
+2. Each field type would use several "partial" cshtml files which would determine its behavior:
+  - view.cshtml (determines how the field type be implemented in the View component)
+  - edit.cshtml (determines how the field type be implemented in the Edit component)
+  - tablecell.cshtml (determines how the field type be implemented as a datatable cell)
+  - actionparam.cshtml (determines how the field type be implemented as an action parameter)
+
+Example: [CRUDBooster similar implementation idea](https://github.com/crocodic-studio/crudbooster/tree/master/src/views/form/type_components).
+
+TBA
