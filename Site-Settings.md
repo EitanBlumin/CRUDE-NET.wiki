@@ -33,9 +33,9 @@
 
 # Email Settings
 
+- Mail Sending Component (based on backend programming language)
 - Site Email Address (from: email)
 - Site Email Name (from: name)
-- Mail Sending Component (based on backend programming language)
 - SMTP Server
 - SMTP Username
 - SMTP Password
@@ -46,7 +46,8 @@
 
 - Upload Component (based on backend programming language)
 - Upload Directory Path
-- Max File Size
+- Max Image Size
+- Max File/Document Size
 - Images Extension Whitelist
 - Files/Documents Extension Whitelist
 - Files/Documents Extension Blacklist (overridden by whitelist, if specified)
