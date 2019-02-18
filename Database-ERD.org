@@ -21,6 +21,7 @@ In this page:
 - [[#crudepermissionsegment][crude.PermissionSegment]]
 - [[#crudeuserroles][crude.UserRoles]]
 - [[#cruderolepermissions][crude.RolePermissions]]
+- [[#crudeauthprovider][crude.AuthProvider]]
 - [[#crudecustompage][crude.CustomPage]]
 - [[#crudenavmenu][crude.NavMenu]]
 - [[#crudenavmenuitem][crude.NavMenuItem]]
@@ -428,6 +429,23 @@ Determines the permissions configured per each role, for each permission segment
   - Charts
   - Queries
   - More (TBD)
+
+* crude.AuthProvider
+
+A table holding settings of various SSO authentication service providers (i.e. OAuth), such as: Facebook, Google, Twitter, Office365, LinkedIn, etc.
+
+|Column Name|Data Type|Description|
+|---+---+----|
+|ProviderID|Auto Increment|Primary Key|
+|ProviderName|String|Name of the service provider|
+|Enabled|Boolean|Sets whether to allow users to login using this service provider|
+|LogoImage|String|Path to service provider's logo image|
+|IconImage|String|Path to service provider's icon image|
+|SiteKey|String|Site/Authentication Key|
+|SecretKey|String|Secret Key|
+|RedirectURLSuccess|String|Redirect URL to return page after successful login|
+|RedirectURLFail|String|Redirect URL to return page after failed login|
+|Flags|Int|Bitwise multi-value field for various toggles (possible options TBD, for future use)|
 
 * crude.CustomPage
 
