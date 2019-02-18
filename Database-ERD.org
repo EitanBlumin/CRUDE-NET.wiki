@@ -2,7 +2,7 @@
 *NOTE: this page is work-in-progress and is subject to change frequently*
 #+END_QUOTE
 
-This page contains details about the database tables that would be a part of the Crude-NET project.
+This page contains details about the database tables that would be a part of the CRUDE-NET project.
 
 In this page:
 
@@ -151,7 +151,7 @@ A group can be displayed as:
 |---+---+----|
 |GroupID|Auto Increment|Primary Key|
 |ViewID|Foreign Key|References crude.DataView|
-|PermissionSegmentID|Foreign Key|References crude.PermissionSegment. Default: Same as that of the DataView.|
+|PermissionSegmentID|Foreign Key|References crude.PermissionSegment. Default: NULL (inherit from DataView).|
 |Label|String(100)|Group title to be displayed to users|
 |Description|String(max)|A rich-text description to be displayed at the top of the group|
 |Order|Int|A number representing the order in which the group should be displayed|
@@ -167,6 +167,7 @@ Panels are used to visually group fields on the screen (in edit and view modes).
 |---+---+----|
 |PanelID|Auto Increment|Primary Key|
 |GroupID|Foreign Key|References crude.DataViewPanelGroup|
+|PermissionSegmentID|Foreign Key|References crude.PermissionSegment. Default: NULL (inherit from Panel Group).|
 |Label|String(100)|The panel's title to be displayed to users|
 |Description|String(max)|A rich-text description to be displayed at the top of the panel|
 |Order|Int|A number representing the order in which the panel should be displayed|
@@ -298,7 +299,7 @@ Action buttons could be placed either at the top of the page, and even be format
 |---+---+----|
 |ActionID|Auto Increment|Primary Key|
 |ViewID|Foreign Key|References crude.DataView|
-|PermissionSegmentID|Foreign Key|References crude.PermissionSegment. Default: Same as the PermissionSegmentID of the DataView|
+|PermissionSegmentID|Foreign Key|References crude.PermissionSegment. Default: NULL (inherit from DataView).|
 |ParentActionID|Foreign Key|References crude.DataViewAction (recursive)|
 |ActionType|Enum|Determines the type of action. Possible values:
   - HTTP link
@@ -398,19 +399,33 @@ TBA
 
 Various roles such as user, moderator, admin, and any other custom role.
 
-TBA
+|Column Name|Data Type|Description|
+|---+---+----|
+|RoleID|Auto Increment|Primary Key|
+|Title|String|Name for the role|
+|Description|String|Description for the role|
+|Enabled|Boolean|Sets whether this role is enabled or not. Can be used for toggling access of entire groups of users, based on their role.|
 
 * crude.PermissionSegment
 
 A logical group of site objects and sections (i.e. data views, navigation menus, etc.) to be used for setting permissions.
 
-TBA
+|Column Name|Data Type|Description|
+|---+---+----|
+|PermissionSegmentID|Auto Increment|Primary Key|
+|Title|String|Name for the segment|
+|Description|String|Description for the segment|
+|Enabled|Boolean|Sets whether this segment is enabled or not. Can be used for shutting off entire sections of the portal.|
 
 * crude.UserRoles
 
 Mapping between users and roles. A user must be mapped to at least one role in order to have any sort of permissions.
 
-TBA
+|Column Name|Data Type|Description|
+|---+---+----|
+|UserRoleID|Auto Increment|Primary Key|
+|UserID|Foreign Key|References crude.User|
+|RoleID|Foreign Key|References crude.Role|
 
 * crude.RolePermissions
 
@@ -472,6 +487,7 @@ Theoretically, this entity may not be needed, if one was to create a data view w
 |Slug|String|Unique string name to be used for routing. Must be unique across all pages as well as across all dataview controller names.|
 |Title|String|Main heading to display at top of page|
 |Content|String(max)|HTML Rich-text format contents for the page|
+|Published|Boolean|Sets whether this page is visible to visitors, or is hidden as a draft.|
 |SEOTitle|String|SEO meta title|
 |SEODescription|String|SEO meta description|
 |SEOTags|String|SEO meta tags|
@@ -522,9 +538,7 @@ Instead, it will serve exclusively as a parent tree node (if in side bar) or a d
 
 * crude.FilterOperator
 
-Based on the [[/EitanBlumin/DynamicFilters][dynamic filters]] solution:
-
-https://github.com/EitanBlumin/DynamicFilters
+Based on the [[/EitanBlumin/DynamicFilters][Dynamic Filters]] solution.
 
 Defines a set of filter operators (equals, not equals, larger than, smaller than, in, contains, starts with...), whether they're a multi value operator or not, and their respective database expression template.
 
@@ -540,7 +554,13 @@ The template for "in" is:
 {Column} IN (SELECT [value] FROM {Parameter})
 ```
 
-TBA
+|Column Name|Data Type|Description|
+|---+---+----|
+|OperatorID|Auto Increment|Primary Key|
+|Identifier|String|Unique identifier for this operator to be used inside the code.|
+|Label|String|Text to show users when selecting operators|
+|MultiValue|Boolean|Sets whether parameters affected by this operator should be treated as multi-valued (i.e. table variable with a single =value= column).|
+|DBTemplate|String|Defines the database expression template for this operator. {Column} and {Parameter} can be used as palceholders within the template. For example, the template for "starts with" is: "{Column} LIKE {Parameter} + '%'" and the template for "in" (which is a multi-value operator), is: "{Column} IN (SELECT [value] FROM {Parameter})".|
 
 * crude.FieldType
 
