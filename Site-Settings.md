@@ -30,6 +30,7 @@
 - reCAPTCHA Site Key
 - reCAPTCHA Secret Key
 - reCAPTCHA Enabled (bitwise multi-value: registration, login, contact, ...)
+- Google Maps API Key
 
 # Email Settings
 
