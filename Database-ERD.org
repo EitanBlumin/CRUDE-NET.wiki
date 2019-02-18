@@ -2,8 +2,11 @@
 *NOTE: this page is work-in-progress and is subject to change frequently*
 #+END_QUOTE
 
+This page contains details about the database tables that would be a part of the Crude-NET project.
+
 In this page:
 
+- [[#trueshowofstrength][True Show of Strength]]
 - [[#crudeconfiguration][crude.Configuration]]
 - [[#crudedataview][crude.DataView]]
 - [[#crudedataviewpanelgroup][crude.DataViewPanelGroup]]
@@ -28,13 +31,22 @@ In this page:
 - [[#crudefilteroperator][crude.FilterOperator]]
 - [[#crudefieldtype][crude.FieldType]]
 
+* True Show of Strength
+
+The CRUDE-NET platform is very extensive and contains many database tables needed for its implementation and management.
+However, a true show of strength of the CRUDE platform, would be to implement the management of these tables using the very platform they're used for implementing.
+
+In other words: Use the CRUD generator platform to manage the CRUD generator platform.
+
+If all functionality needed for the management of these tables can be implemented using the CRUDE platform itself, that would, indeed, be a True Show of Strength of the CRUDE platform, right off the shelf.
+
+/(only exception, possibly, would be the management of the navigation menu items, which would be managed using an editable treeview control)/
+
 * crude.Configuration
 
 Controls various site settings.
 
-[[Site-Settings][More info]].
-
-TBA
+Each setting would have its own column in this table. [[Site-Settings][More info]].
 
 * crude.DataView
 
