@@ -6,7 +6,7 @@ This page contains details about the database tables that would be a part of the
 
 In this page:
 
-- [[#trueshowofstrength][True Show of Strength]]
+- [[#true-show-of-strength][True Show of Strength]]
 - [[#crudeconfiguration][crude.Configuration]]
 - [[#crudedataview][crude.DataView]]
 - [[#crudedataviewpanelgroup][crude.DataViewPanelGroup]]
