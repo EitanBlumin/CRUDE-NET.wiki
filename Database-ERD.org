@@ -4,6 +4,7 @@
 
 In this page:
 
+- [[#crudeconfiguration][crude.Configuration]]
 - [[#crudedataview][crude.DataView]]
 - [[#crudedataviewpanelgroup][crude.DataViewPanelGroup]]
 - [[#crudedataviewpanel][crude.DataViewPanel]]
@@ -25,6 +26,14 @@ In this page:
 - [[#crudenavmenuitem][crude.NavMenuItem]]
 - [[#crudefilteroperator][crude.FilterOperator]]
 - [[#crudefieldtype][crude.FieldType]]
+
+* crude.Configuration
+
+Controls various site settings.
+
+[[Site-Settings][More info]].
+
+TBA
 
 * crude.DataView
 
