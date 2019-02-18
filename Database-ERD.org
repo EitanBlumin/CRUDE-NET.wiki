@@ -453,7 +453,17 @@ Custom pages are rich text format pages used as non data bound web pages.
 
 Theoretically, this entity may not be needed, if one was to create a data view without any data binding, instead only using the rich text format description of the data view.
 
-TBA
+|Column Name|Data Type|Description|
+|---+---+----|
+|PageId|Auto Increment|Primary Key|
+|PermissionSegmentID|Foreign Key|References crude.PermissionSegment|
+|Slug|String|Unique string name to be used for routing. Must be unique across all pages as well as across all dataview controller names.|
+|Title|String|Main heading to display at top of page|
+|Content|String(max)|HTML Rich-text format contents for the page|
+|SEOTitle|String|SEO meta title|
+|SEODescription|String|SEO meta description|
+|SEOTags|String|SEO meta tags|
+|SEOAuthor|String|SEO meta author|
 
 * crude.NavMenu
 
