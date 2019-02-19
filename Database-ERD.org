@@ -63,7 +63,7 @@ Each record in this table represents a single data model, with a single underlyi
 | =Description= |String(max)|Rich free-text displayed on the main component page|
 | =Entity= |String(100)|User's object name for the database object. For example: "contact". Default value: "item"|
 | =Entities= |String(100)|Plural for entity. Default value: "items"|
-|= DBConnectionString= |String(200)|A connection string identifier name as configured in web.config's list of connection strings|
+| =DBConnectionString= |String(200)|A connection string identifier name as configured in web.config's list of connection strings|
 | =DBTable= |String(300)|Name of driving table for the component|
 | =DBPKColumn= |String(255)|Name of the primary key column used as record identifier|
 | =DBUserColumn= |String(255)|In multiple-users environment, specify the column name of the “author column” designating the specific user author of the record. Default is NULL which means the feature is disabled for this component|
