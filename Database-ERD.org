@@ -46,7 +46,7 @@ If all functionality needed for the management of these tables can be implemente
 
 Controls various site settings.
 
-Each setting would have its own column in this table. [[Site-Settings][More info]].
+Each setting would have its own column in this table. Please see [[Site-Settings][Site Settings]] for list of settings.
 
 * crude.DataView
 
@@ -139,7 +139,7 @@ Each record in this table represents a single data model, with a single underlyi
 Equivalent of Evolutility's =tab= element.
 
 Panel Groups are used to divide a page into several "pseudo-pages" that would contain different sets of panels displayed separately. A panel group contains one or more panels and fields.
-A group can be displayed as:
+The panel groups can be displayed as:
 
 - Nav Items
 - Tabs
@@ -153,9 +153,11 @@ A group can be displayed as:
 |ViewID|Foreign Key|References crude.DataView|
 |PermissionSegmentID|Foreign Key|References crude.PermissionSegment. Default: NULL (inherit from DataView).|
 |Label|String(100)|Group title to be displayed to users|
+|Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-book".|
+|Logo|String(255)|An optional image file to be used as the group's "logo" (similar to Glyph).|
 |Description|String(max)|A rich-text description to be displayed at the top of the group|
 |Order|Int|A number representing the order in which the group should be displayed|
-|CSSGroup|String|CSS class for the group element.|
+|CSSGroup|String|CSS class for the group element. Default: "" (use base styling based on group types).|
 
 * crude.DataViewPanel
 
@@ -169,6 +171,8 @@ Panels are used to visually group fields on the screen (in edit and view modes).
 |GroupID|Foreign Key|References crude.DataViewPanelGroup|
 |PermissionSegmentID|Foreign Key|References crude.PermissionSegment. Default: NULL (inherit from Panel Group).|
 |Label|String(100)|The panel's title to be displayed to users|
+|Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-address-card".|
+|Logo|String(255)|An optional image file to be used as the panel's "logo" (similar to Glyph).|
 |Description|String(max)|A rich-text description to be displayed at the top of the panel|
 |Order|Int|A number representing the order in which the panel should be displayed|
 |Width|Int|A number between 1 and 100, representing in percents how much space the panel would take|
@@ -189,6 +193,7 @@ The data view fields represent fields on the screen, and database columns at onc
 |FieldID|Auto Increment|Primary Key|
 |PanelID|Foreign Key|References crude.DataViewPanel|
 |FieldLabel|String(100)|The field title visible to users|
+|Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-at".|
 |Help|String(4000)|Help text to be displayed under the field while editing|
 |Tooltip|String(1000)|Tooltip text to be displayed when hovering over the field while viewing|
 |Placeholder|String(1000)|Expression to be used as placeholder while editing this field|
@@ -246,7 +251,7 @@ The data view fields represent fields on the screen, and database columns at onc
 
 * crude.DataViewGridPanel
 
-Equivalent of Evolutility's =panel-details=
+Equivalent of Evolutility's =panel-details= .
 
 Grid Panels allow for nested sub-entities within the driving entities. In other words, it allows for hierarchical data and adds the feature of master-details. The sub-entity (or detail) can be edited within the page as a grid, or by linking to another page using the sub-entity as its driving entity.
 
@@ -257,7 +262,7 @@ The screenshot below shows an order. The master is composed of 3 panels, one pan
 |Column Name|Data Type|Description|
 |---+---+----|
 |GridPanelID|Auto Increment|Primary Key|
-|PanelID|Foreign Key|References crude.DataViewPanel. Used for determining position of the grid in the screen.|
+|PanelID|Foreign Key|References crude.DataViewPanel. Used for determining position of the grid in the screen, based on within which panel it's nested.|
 |ViewID|Foreign Key|References crude.DataView. Used for configuring the DB table source and fields.|
 |DBFKColumn|String(255)|Sets the database column name in the child data view which would serve as a foreign key to the master data view's primary key column. This column would be automatically filtered while displaying the grid, and it would automatically be filled when adding new records in the grid.|
 |Flags|Int|A bitwise multi-value field for setting various toggles. Possible options TBD (for future use)|
@@ -268,26 +273,30 @@ Equivalent of Evolutility's =queries= also know as "Selections"
 
 It is possible to add canned queries as a "Selections" button on the toolbar.
 
+Queries are also grouped into Query Groups.
+
 |Column Name|Data Type|Description|
 |---+---+----|
 |QueryGroupID|Auto Increment|Primary Key|
 |ViewID|Foreign Key|References crude.DataView|
 |Label|String(255)|Group title|
+|Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-archive".|
 |Description|String(max)|Introduction rich-text displayed above the list of queries.|
-|GroupOrder|Int|Number determining the order in which the query group will be displayed within the list (if there's more than one).|
+|GroupOrder|Int|Number determining the order in which the query group will be displayed within the list of groups (if there's more than one).|
 
 * crude.DataViewQuery
 
-Equivalent of Evolutility's =query= used within "Selections"
+Equivalent of Evolutility's =query= used within "Selections".
 
 |Column Name|Data Type|Description|
 |---+---+----|
 |QueryID|Auto Increment|Primary Key|
 |QueryGroupID|Foreign Key|References crude.DataViewQueryGroup|
 |Label|String(255)|Query title|
+|Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-exclamation-circle".|
 |QueryOrder|Int|Number determining the order in which the query will be displayed within the list.|
 |QueryID|String(50)|Key used to identity each query within the list. Each key can be used in links within the page to force the control to display the corresponding query. Example: Assuming "sfo" is a QueryID you entered for one of the queries, a link to it would look like this: "<a href="javascript:__doPostBack('evo1','q:sfo')">Restaurants in San Francisco</a>"|
-|DBWhere|String(4000)|SQL Where clause for the query|
+|DBWhere|String(4000)|SQL Where clause for the query (will be appended to the regular query of the parent data view)|
 
 * crude.DataViewAction
 
@@ -307,6 +316,7 @@ Action buttons could be placed either at the top of the page, and even be format
   - DB SQL Procedure
   - DataTable Javascript Function
 |Label|String(100)|Text to be displayed as the button label|
+|Glyph|String|CSS class name for this button's glyph icon (optional). Example: "fas fa-globe"|
 |Tooltip|String(200)|Tooltip to be displayed when hovering over this action button|
 |Description|String(max)|This is a rich-text to be displayed in the pop-up modal (relevant to parameterized)|
 |ButtonStyle|String(100)|A CSS class name to be used as the =a= element's =class= attribute.|
@@ -320,7 +330,6 @@ Action buttons could be placed either at the top of the page, and even be format
   - If ActionType is DB SQL Command, this expression will be used as the command to be executed.
   - If ActionType is DB SQL Procedure, this expression will be used as the stored procedure name to be executed.
   - If ActionType is DataTable Javascript Function, this expression will be used as the Javascript function body ([[https://datatables.net/extensions/buttons/custom][more info]])
-|CSSGlyph|String|CSS class name for this button's glyph icon. Example: "fas fa-globe". Default: "" (no icon)|
 |CSSBtn|String|CSS class name for the button element. Default: "btn btn-primary".|
 
 * crude.DataViewActionParameter
@@ -334,6 +343,7 @@ A modal dialog will be displayed for setting parameter values before execution, 
 |ActionID|Foreign Key|References crude.DataViewAction|
 |ParamName|String(255)|System name of the parameter.|
 |Label|String(100)|The parameter label visible to users|
+|Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-credit-card".|
 |Help|String(4000)|Help text to be displayed under the parameter|
 |Tooltip|String(1000)|Tooltip text to be displayed when hovering over the parameter|
 |Placeholder|String(1000)|Expression to be used as placeholder|
@@ -382,14 +392,14 @@ TBA
 
 * crude.Comment
 
-Equivalent of Evolutility's =EVOL_Comment=
+Equivalent of Evolutility's =EVOL_Comment=.
 
 TBA
 
 * crude.User
 
 Used for authentication, registration and profiles.
-Equivalent of evolutility's =EVOL_User=. Also comparable to aspnet_users.
+Equivalent of evolutility's =EVOL_User=. Also comparable to aspnet_Users.
 
 Passwords are saved as one-way hash values, with a salt randomly generated per each user/password.
 
@@ -399,10 +409,13 @@ TBA
 
 Various roles such as user, moderator, admin, and any other custom role.
 
+Comparable to aspnet_Roles.
+
 |Column Name|Data Type|Description|
 |---+---+----|
 |RoleID|Auto Increment|Primary Key|
 |Title|String|Name for the role|
+|Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-user-cog".|
 |Description|String|Description for the role|
 |Enabled|Boolean|Sets whether this role is enabled or not. Can be used for toggling access of entire groups of users, based on their role.|
 
@@ -474,6 +487,8 @@ A table holding settings of various SSO authentication service providers (i.e. O
 |RedirectURLFail|String|Redirect URL to return page after failed login|
 |Flags|Int|Bitwise multi-value field for various toggles (possible options TBD, for future use)|
 
+I'm not actually experienced with OAuth implementation so I don't know what other fields may be needed here.
+
 * crude.CustomPage
 
 Custom pages are rich text format pages used as non data bound web pages.
@@ -486,6 +501,7 @@ Theoretically, this entity may not be needed, if one was to create a data view w
 |PermissionSegmentID|Foreign Key|References crude.PermissionSegment|
 |Slug|String|Unique string name to be used for routing. Must be unique across all pages as well as across all dataview controller names.|
 |Title|String|Main heading to display at top of page|
+|Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-question-circle".|
 |Content|String(max)|HTML Rich-text format contents for the page|
 |Published|Boolean|Sets whether this page is visible to visitors, or is hidden as a draft.|
 |SEOTitle|String|SEO meta title|
@@ -503,6 +519,7 @@ A logical group of navigation items, whose location in the site layout could be 
 |PermissionSegmentId|Foreign Key|References crude.PermissionSegment|
 |MenuName|String(100)|Logical name for the menu (internal name, not displayed to visitors)|
 |Title|String(100)|Header for the menu to be displayed to visitors (optional)|
+|Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-question-circle".|
 |MenuLocation|Enum|Sets the location of the menu in the site's layout. Possible options:
   - Side Bar
   - Top Bar
@@ -559,6 +576,7 @@ The template for "in" is:
 |OperatorID|Auto Increment|Primary Key|
 |Identifier|String|Unique identifier for this operator to be used inside the code.|
 |Label|String|Text to show users when selecting operators|
+|Glyph|String|CSS class name used as a glyph icon for this menu item. Example: "fa fa-not-equal"|
 |MultiValue|Boolean|Sets whether parameters affected by this operator should be treated as multi-valued (i.e. table variable with a single =value= column).|
 |DBTemplate|String|Defines the database expression template for this operator. {Column} and {Parameter} can be used as palceholders within the template. For example, the template for "starts with" is: "{Column} LIKE {Parameter} + '%'" and the template for "in" (which is a multi-value operator), is: "{Column} IN (SELECT [value] FROM {Parameter})".|
 
@@ -568,8 +586,15 @@ Shared lookup table between [[Field-Types][field types]] and parameter types.
 
 Will also define which filter operators are valid for which data types, and which types can be used by action parameters.
 
-Depending on whether this is possible in the programming language, this table may also contain information about how the data type may be implemented (various templates for the view layer, validations, etc.). If this is possible, it would allow us to very easily extend the list of data types.
+Depending on whether this is possible in the programming language, this table may also contain information about how the data type may be implemented (various templates for the view layer, validations, etc.). If this is possible, it would allow us to very easily extend the list of data types. An alternative would be to use a standardized file naming convention for loading partial files implementing the functionality of each type.
 
 [[Field-Types#custom-field-types][More info about custom field types]].
 
-TBA
+|Column Name|Data Type|Description|
+|---+---+----|
+|TypeID|Auto Increment|Primary Key|
+|Identifier|String|Unique identifier for this type to be used inside the code.|
+|Label|String|Text to show users when selecting types|
+|AllowedOperators|String|A multi-value field (comma-separated) of filter operators supported by this type|
+
+More fields may be added as needed, based on the programming language and implementation.
