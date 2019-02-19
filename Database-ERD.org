@@ -57,7 +57,7 @@ Each record in this table represents a single data model, with a single underlyi
 |Column Name|Data Type|Description|
 |---+---+----|
 |ViewId|Auto Increment|Primary Key|
-|PermissionSegmentId|Foreign Key|References crude.PermissionSegment|
+|PermissionSegmentId|Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]|
 |ControllerName|String(100)|A unique name to be used as a route to this module's controller. Must be small case in English, without spaces or special characters. Will be used in routing, simplifying URLs. For example: "http://<myportaladdress>/customers" would be a URL for a data view with "customers" as controller name.|
 |Title|String(100)|Used as page title|
 |Description|String(max)|Rich free-text displayed on the main component page|
@@ -150,8 +150,8 @@ The panel groups can be displayed as:
 |Column Name|Data Type|Description|
 |---+---+----|
 |GroupID|Auto Increment|Primary Key|
-|ViewID|Foreign Key|References crude.DataView|
-|PermissionSegmentID|Foreign Key|References crude.PermissionSegment. Default: NULL (inherit from DataView).|
+|ViewID|Foreign Key|References [[#crudeDataView][crude.DataView]]|
+|PermissionSegmentID|Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]. Default: NULL (inherit from DataView).|
 |Label|String(100)|Group title to be displayed to users|
 |Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-book".|
 |Logo|String(255)|An optional image file to be used as the group's "logo" (similar to Glyph).|
@@ -168,8 +168,8 @@ Panels are used to visually group fields on the screen (in edit and view modes).
 |Column Name|Data Type|Description|
 |---+---+----|
 |PanelID|Auto Increment|Primary Key|
-|GroupID|Foreign Key|References crude.DataViewPanelGroup|
-|PermissionSegmentID|Foreign Key|References crude.PermissionSegment. Default: NULL (inherit from Panel Group).|
+|GroupID|Foreign Key|References [[#crudeDataViewPanelGroup][crude.DataViewPanelGroup]]|
+|PermissionSegmentID|Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]. Default: NULL (inherit from Panel Group).|
 |Label|String(100)|The panel's title to be displayed to users|
 |Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-address-card".|
 |Logo|String(255)|An optional image file to be used as the panel's "logo" (similar to Glyph).|
@@ -191,7 +191,7 @@ The data view fields represent fields on the screen, and database columns at onc
 |Column Name|Data Type|Description|
 |---+---+----|
 |FieldID|Auto Increment|Primary Key|
-|PanelID|Foreign Key|References crude.DataViewPanel|
+|PanelID|Foreign Key|References [[#crudeDataViewPanel][crude.DataViewPanel]]|
 |FieldLabel|String(100)|The field title visible to users|
 |Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-at".|
 |Help|String(4000)|Help text to be displayed under the field while editing|
@@ -262,8 +262,8 @@ The screenshot below shows an order. The master is composed of 3 panels, one pan
 |Column Name|Data Type|Description|
 |---+---+----|
 |GridPanelID|Auto Increment|Primary Key|
-|PanelID|Foreign Key|References crude.DataViewPanel. Used for determining position of the grid in the screen, based on within which panel it's nested.|
-|ViewID|Foreign Key|References crude.DataView. Used for configuring the DB table source and fields.|
+|PanelID|Foreign Key|References [[#crudeDataViewPanel][crude.DataViewPanel]]. Used for determining position of the grid in the screen, based on within which panel it's nested.|
+|ViewID|Foreign Key|References [[#crudeDataView][crude.DataView]]. Used for configuring the DB table source and fields.|
 |DBFKColumn|String(255)|Sets the database column name in the child data view which would serve as a foreign key to the master data view's primary key column. This column would be automatically filtered while displaying the grid, and it would automatically be filled when adding new records in the grid.|
 |Flags|Int|A bitwise multi-value field for setting various toggles. Possible options TBD (for future use)|
 
@@ -278,7 +278,7 @@ Queries are also grouped into Query Groups.
 |Column Name|Data Type|Description|
 |---+---+----|
 |QueryGroupID|Auto Increment|Primary Key|
-|ViewID|Foreign Key|References crude.DataView|
+|ViewID|Foreign Key|References [[#crudeDataView][crude.DataView]]|
 |Label|String(255)|Group title|
 |Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-archive".|
 |Description|String(max)|Introduction rich-text displayed above the list of queries.|
@@ -291,7 +291,7 @@ Equivalent of Evolutility's =query= used within "Selections".
 |Column Name|Data Type|Description|
 |---+---+----|
 |QueryID|Auto Increment|Primary Key|
-|QueryGroupID|Foreign Key|References crude.DataViewQueryGroup|
+|QueryGroupID|Foreign Key|References [[#crudeDataViewQueryGroup][crude.DataViewQueryGroup]]|
 |Label|String(255)|Query title|
 |Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-exclamation-circle".|
 |QueryOrder|Int|Number determining the order in which the query will be displayed within the list.|
@@ -307,9 +307,9 @@ Action buttons could be placed either at the top of the page, and even be format
 |Column Name|Data Type|Description|
 |---+---+----|
 |ActionID|Auto Increment|Primary Key|
-|ViewID|Foreign Key|References crude.DataView|
-|PermissionSegmentID|Foreign Key|References crude.PermissionSegment. Default: NULL (inherit from DataView).|
-|ParentActionID|Foreign Key|References crude.DataViewAction (recursive)|
+|ViewID|Foreign Key|References [[#crudeDataView][crude.DataView]]|
+|PermissionSegmentID|Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]. Default: NULL (inherit from DataView).|
+|ParentActionID|Foreign Key|References *crude.DataViewAction* (recursive)|
 |ActionType|Enum|Determines the type of action. Possible values:
   - HTTP link
   - DB SQL Command
@@ -340,7 +340,7 @@ A modal dialog will be displayed for setting parameter values before execution, 
 |Column Name|Data Type|Description|
 |---+---+----|
 |ActionParameterID|Auto Increment|Primary Key|
-|ActionID|Foreign Key|References crude.DataViewAction|
+|ActionID|Foreign Key|References [[#crudeDataViewAction][crude.DataViewAction]]|
 |ParamName|String(255)|System name of the parameter.|
 |Label|String(100)|The parameter label visible to users|
 |Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-credit-card".|
@@ -437,8 +437,8 @@ Mapping between users and roles. A user must be mapped to at least one role in o
 |Column Name|Data Type|Description|
 |---+---+----|
 |UserRoleID|Auto Increment|Primary Key|
-|UserID|Foreign Key|References crude.User|
-|RoleID|Foreign Key|References crude.Role|
+|UserID|Foreign Key|References [[#crudeUser][crude.User]]|
+|RoleID|Foreign Key|References [[#crudeRole][crude.Role]]|
 
 * crude.RolePermissions
 
@@ -447,8 +447,8 @@ Determines the permissions configured per each role, for each permission segment
 |Column Name|Data Type|Description|
 |---+---+----|
 |PermissionID|Auto increment|Primary key|
-|RoleID|Foreign key|References crude.Role|
-|SegmentID|Foreign key|References crude.PermissionSegment|
+|RoleID|Foreign key|References [[#crudeRole][crude.Role]]|
+|SegmentID|Foreign key|References [[#crudePermissionSegment][crude.PermissionSegment]]|
 |GrantSet|Int|A bitwise multi value used for toggling for which operations the role is granted permission. Possible values:
   - View
   - Create
@@ -498,7 +498,7 @@ Theoretically, this entity may not be needed, if one was to create a data view w
 |Column Name|Data Type|Description|
 |---+---+----|
 |PageId|Auto Increment|Primary Key|
-|PermissionSegmentID|Foreign Key|References crude.PermissionSegment|
+|PermissionSegmentID|Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]|
 |Slug|String|Unique string name to be used for routing. Must be unique across all pages as well as across all dataview controller names.|
 |Title|String|Main heading to display at top of page|
 |Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-question-circle".|
@@ -516,7 +516,7 @@ A logical group of navigation items, whose location in the site layout could be 
 |Column Name|Data Type|Description|
 |---+---+----|
 |MenuId|Auto Increment|Primary Key|
-|PermissionSegmentId|Foreign Key|References crude.PermissionSegment|
+|PermissionSegmentId|Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]|
 |MenuName|String(100)|Logical name for the menu (internal name, not displayed to visitors)|
 |Title|String(100)|Header for the menu to be displayed to visitors (optional)|
 |Glyph|String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-question-circle".|
@@ -535,15 +535,15 @@ Each navigation item would belong to a specific NavMenu.
 |Column Name|Data Type|Description|
 |---+---+----|
 |NavID|Auto Increment|Primary Key|
-|MenuID|Foreign Key|References crude.NavMenu|
-|ParentNavId|Foreign Key|References crude.NavMenuItem (recursive)|
+|MenuID|Foreign Key|References [[#crudeNavMenu][crude.NavMenu]]|
+|ParentNavId|Foreign Key|References *crude.NavMenuItem* (recursive)|
 |Label|String(100)|Item text to be displayed to users|
 |NavOrder|Int|Number determining the sorting order of the menu items|
 |Glyph|String|CSS class name used as a glyph icon for this menu item. Example: "fa fa-folder"|
 |Tooltip|String(100)|Text to be shown as tooltip when hovering over this menu item|
 |NavUri|String(1000)|A specific URL to be opened by clicking this menu item. If points to a local page in the portal, that would be automatically detected and the menu item would be highlighted when its corresponding page is opened.|
-|ViewID|Foreign Key|References crude.DataView. If set, will open the specific data view.|
-|PageID|Foreign Key|References crude.CustomPage. If set, will open the specific custom page.|
+|ViewID|Foreign Key|References [[#crudeDataView][crude.DataView]]. If set, will open the specific data view.|
+|PageID|Foreign Key|References [[#crudeCustomPage][crude.CustomPage]]. If set, will open the specific custom page.|
 |OpenUriInIFRAME|Boolean|Determines whether to open this menu item's target inside an IFRAME element.|
 
 The NavUri, ViewID and PageID fields are all optional, and are mutually exclusive.
