@@ -1,5 +1,6 @@
 This project aims to implement the same existing functionality that Evolutility offers.
-Specifically:
+
+> **NOTE: The following is copied from the Evolutility documentation. Actual project design may be slightly different.**
 
 # Views
 
