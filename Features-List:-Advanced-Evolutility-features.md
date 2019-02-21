@@ -1,6 +1,7 @@
 These features are either implemented only in the non-react variants of evolutility, or they're only partly developed.
 Either way, these are features that should also be implemented in our project.
 
+> **NOTE: The following is copied from the Evolutility documentation. Actual project design may be slightly different.**
 
 ## Views for One model
 
