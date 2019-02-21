@@ -4,7 +4,9 @@ Welcome to the CRUDE-NET wiki!
   * [Basic CRUD Features](https://github.com/EitanBlumin/CRUDE-NET/wiki/Features-List:-Basic-Evolutility-features)
   * [Advanced CRUD Features](https://github.com/EitanBlumin/CRUDE-NET/wiki/Features-List:-Advanced-Evolutility-features)
   * [All New Features](https://github.com/EitanBlumin/CRUDE-NET/wiki/Features-List:-All-New-Features)
+* Design Documents:
   * [Database ERD Design](https://github.com/EitanBlumin/CRUDE-NET/wiki/Database-ERD)
+  * [MVC Routing Schema](https://github.com/EitanBlumin/CRUDE-NET/wiki/MVC-Routing-Schema)
 
 # Summary
 
