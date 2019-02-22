@@ -449,7 +449,7 @@ Determines the permissions configured per each role, for each permission segment
 | =PermissionID= |Auto increment|Primary key|
 | =RoleID= |Foreign key|References [[#crudeRole][crude.Role]]|
 | =SegmentID= |Foreign key|References [[#crudePermissionSegment][crude.PermissionSegment]]|
-| =GrantSet= |Int|A bitwise multi value used for toggling for which operations the role is granted permission. Possible values:
+| =PublicGrantSet= |Int|A bitwise multi value used for toggling for which operations the role is granted permission *on all records* . Possible values:
   - View
   - Create
   - Read
@@ -459,7 +459,27 @@ Determines the permissions configured per each role, for each permission segment
   - Charts
   - Queries
   - More (TBD)
-| =DenySet= |Int|A bitwise multi value used for toggling for which operations the role is denied permission. Possible values:
+| =PublicDenySet= |Int|A bitwise multi value used for toggling for which operations the role is denied permission *on all records* . Possible values:
+  - View
+  - Create
+  - Read
+  - Update
+  - Delete
+  - Execute
+  - Charts
+  - Queries
+  - More (TBD)
+| =PrivateGrantSet= |Int|A bitwise multi value used for toggling for which operations the role is granted permission *for records created by current user* . Possible values:
+  - View
+  - Create
+  - Read
+  - Update
+  - Delete
+  - Execute
+  - Charts
+  - Queries
+  - More (TBD)
+| =PrivateDenySet= |Int|A bitwise multi value used for toggling for which operations the role is denied permission *on records created by current user* . Possible values:
   - View
   - Create
   - Read
