@@ -50,7 +50,7 @@ The data returned will be formatted in JSON.
 | `Charts`     | GET    | Will return the charts defined for the dataview. The optional `id` parameter will be used as the identifier of a single chart, to filter the results.                                                                                                                   | `api/Orders/Charts` will display the charts defined for a dataview called "Orders". Example: `api/Orders/Charts/123`                                                                                                                             |
 | `Action`   | POST  | Will be used for the execution of dataview actions of DB types (executing a SQL command or stored procedure). The `id` parameter is mandatory and used for identifying the action to be executed. In the POST body, the action parameter values will be expected in json format.  | `api/Orders/555` would be used for executing action with ID "555" belonging to dataview called "Orders". Its parameters would be expected in JSON format as the POST body. Example: `{ "parameters": [ {"parameter": "orderId", "value": "87665"}, {"parameter": "newStatus", "value": "complete"} ] }` |
 
-## Auth
+## Account
 
 TBA
 
