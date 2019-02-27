@@ -51,6 +51,16 @@ It uses DBConnectionString to retrieve the actual connection string from web.con
 
 **This page is work in progress.**
 
+**To-do:**
+
+Using this procedure we should be able to get query info for all required tables: main data and all lov tables, in the following format:
+
+- Data source
+- Element name (data / lov_[field id])
+- Query
+
+Also, there's no reason not to use this opportunity to get the metadata of the dataview itself.
+
 TBA:
 
 - Advanced Search implementation
