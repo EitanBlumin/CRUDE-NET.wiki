@@ -49,8 +49,6 @@ SELECT ISNULL(@DataSource, 'Default') AS DataSource, @CMD AS Command, @Flags AS 
 The BL layer receives the DBConnectionString, SQL Command and the DataView Flags as input.
 It uses DBConnectionString to retrieve the actual connection string from web.config and then executes the SQL command against that connection string.
 
-**This page is work in progress.**
-
 **To-do:**
 
 Using this procedure we should be able to get query info for all required tables: main data and all lov tables, in the following format:
@@ -64,5 +62,6 @@ Also, there's no reason not to use this opportunity to get the metadata of the d
 TBA:
 
 - Advanced Search implementation
-- Workflow of display logic on client layer
+- Implementation for stored procedure as source
+- Workflow of display logic on the view layer
 - Separation of list of values fields: query data and metadata separately and connect them using angular.
