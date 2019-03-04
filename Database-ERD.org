@@ -193,7 +193,7 @@ The data view fields represent fields on the screen, and database columns at onc
 | =FieldID= |Auto Increment|Primary Key|
 | =PanelID= |Foreign Key|References [[#crudeDataViewPanel][crude.DataViewPanel]]|
 | =FieldLabel= |String(100)|The field title visible to users|
-| =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-at".|
+| =Glyph= |String(100)|CSS class name to be used as a glyph icon to prepend to the field (optional). Example: "fas fa-at".|
 | =Help= |String(4000)|Help text to be displayed under the field while editing|
 | =Tooltip= |String(1000)|Tooltip text to be displayed when hovering over the field while viewing|
 | =Placeholder= |String(1000)|Expression to be used as placeholder while editing this field|
@@ -236,12 +236,12 @@ The data view fields represent fields on the screen, and database columns at onc
 | =URLPath= |String(4000)|Expression to be used as URL path for =url= field types|
 | =CSSViewLabel= |String|CSS class for this field's label element while viewing a single item. Default: "" (base styling of text)|
 | =CSSEditLabel= |String|CSS class for this field's label element while editing or adding a single item. Default: "" (base styling of label element)|
-| =CSSCell= |String|CSS class for how the field would look like in the data table. Default value: "" which means base text styling, and in case of =url= field types default is: "btn btn-primary".|
-| =CSSColumnLabel= |String|CSS class for this field's column element in the data table. Default: "" (base styling of th element)|
+| =CSSCell= |String|CSS class for how the field would look like in the data table (TBD: using either a span or div tag). Default value: "" which means base text styling, and in case of =url= field types default is: "btn btn-primary".|
+| =CSSColumnHeader= |String|CSS class for this field's column header element in the data table. Default: "" (base styling of th element)|
 | =DBColumn= |String(255)|Database source column (SQL name) for the field|
 | =DBColumnImage= |String(255)|Optional database column (SQL name) containing the filename of the image to display for this field.|
 | =DBColumnGlyph= |String(255)|Optional database column (SQL name) containing the CSS class name to use as a glyph for this field.|
-| =DBDTCellClassColumn= |String (255)|Optional database column (SQL name) containing the CSS class name which sets the class of the cell in the data table. Example value: "text-success".|
+| =DBDTRowClassColumn= |String (255)|Optional database column (SQL name) containing the CSS class name which sets the class of the row in the data table. Example values: "table-danger", "text-success", "text-warning".|
 | =DBLOVConnectionString= |String(200)|A connection string identifier name as configured in web.config's list of connection strings. To be used for displaying values for list of values field types (dropdown and multi-selection dropdown)|
 | =DBLOVTable= |String(300)|Name of driving table for list of values field types|
 | =DBLOVValueColumn= |String(255)|Name of the primary key column used as value for list of values field types|
