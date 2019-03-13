@@ -8,6 +8,7 @@ In this page:
 
 - [[#true-show-of-strength][True Show of Strength]]
 - [[#crudeconfiguration][crude.Configuration]]
+- [[#crudedatasource][crude.DataSource]]
 - [[#crudedataview][crude.DataView]]
 - [[#crudedataviewpanelgroup][crude.DataViewPanelGroup]]
 - [[#crudedataviewpanel][crude.DataViewPanel]]
@@ -42,11 +43,34 @@ If all functionality needed for the management of these tables can be implemente
 
 /(only exception, possibly, would be the management of the navigation menu items, which would be managed using an editable treeview control)/
 
+Also, leveraging the crud generator abilities for the administrative sections should tremendously reduce development time and effort, since we won't need to hard-code these sections ourselves.
+
 * crude.Configuration
 
 Controls various site settings.
 
 Each setting would have its own column in this table. Please see [[Site-Settings][Site Settings]] for list of settings.
+
+* crude.DataSource
+
+The data source would be the equivalent of a connection string, defining the source server, authentication and default database. However, this table won't contain the connection string itself.
+This table could be managed dynamically, but the actual use of it would be by correlating the data from it with a secured configuration file (i.e appSettings.json or web.config or something equivalent). This is so that we won't saved secure connection strings inside the database.
+
+In other words, this table would contain identifiers that the controller layer would know to look for in a secure configuration file, to find the actual connection string.
+
+|Column Name|Data Type|Description|
+|---+---+----|
+| =VataSourceId= |Auto Increment|Primary Key|
+| =ConnStringName= |String|The connection string identifier as it is written in the secured configuration file.|
+| =SourceType= |Enum|Determines what kind of data source this is. Would be used for determining the data layer class library to be used. Possible values:
+   - Microsoft SQL Server
+   - Oracle database
+   - MySQL
+   - PostgreSQL
+   - Access database
+   - More TBD
+
+More fields are TBD.
 
 * crude.DataView
 
@@ -63,7 +87,7 @@ Each record in this table represents a single data model, with a single underlyi
 | =Description= |String(max)|Rich free-text displayed on the main component page|
 | =Entity= |String(100)|User's object name for the database object. For example: "contact". Default value: "item"|
 | =Entities= |String(100)|Plural for entity. Default value: "items"|
-| =DBConnectionString= |String(200)|A connection string identifier name as configured in web.config's list of connection strings|
+| =DataSourceId= |Foreign key|References crude.DataSource. Would be used for getting the connection string identifier name as configured in appSettings.json or web.config's list of connection strings|
 | =DBTable= |String(300)|Name of driving table for the component|
 | =DBPKColumn= |String(255)|Name of the primary key column used as record identifier|
 | =DBUserColumn= |String(255)|In multiple-users environment, specify the column name of the “author column” designating the specific user author of the record. Default is NULL which means the feature is disabled for this component|
