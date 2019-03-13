@@ -54,13 +54,14 @@ Each setting would have its own column in this table. Please see [[Site-Settings
 * crude.DataSource
 
 The data source would be the equivalent of a connection string, defining the source server, authentication and default database. However, this table won't contain the connection string itself.
-This table could be managed dynamically, but the actual use of it would be by correlating the data from it with a secured configuration file (i.e appSettings.json or web.config or something equivalent). This is so that we won't saved secure connection strings inside the database.
+This table could be managed dynamically, but the actual use of it would be by correlating the data from it with a secured configuration file (i.e appSettings.json or web.config or something equivalent). This is so that we won't save secure connection strings inside the database.
 
 In other words, this table would contain identifiers that the controller layer would know to look for in a secure configuration file, to find the actual connection string.
 
 |Column Name|Data Type|Description|
 |---+---+----|
-| =VataSourceId= |Auto Increment|Primary Key|
+| =DataSourceId= |Auto Increment|Primary Key|
+| =Label= |String|Textual title or friendly name for the data source|
 | =ConnStringName= |String|The connection string identifier as it is written in the secured configuration file.|
 | =SourceType= |Enum|Determines what kind of data source this is. Would be used for determining the data layer class library to be used. Possible values:
    - Microsoft SQL Server
