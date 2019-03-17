@@ -82,8 +82,9 @@ Each record in this table represents a single data model, with a single underlyi
 |Column Name|Data Type|Description|
 |---+---+----|
 | =ViewId= |Auto Increment|Primary Key|
+| =Published= |Boolean|Determines whether this dataview is accessible to end users (otherwise it's only accessible to admins)|
 | =PermissionSegmentId= |Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]|
-| =ControllerName= |String(100)|A unique name to be used as a route to this module's controller. Must be small case in English, without spaces or special characters. Will be used in routing, simplifying URLs. For example: "http://<myportaladdress>/customers" would be a URL for a data view with "customers" as controller name.|
+| =ControllerName= |String(100)|A unique name to be used as a route (slug) to this module's controller. Must be small case in English, without spaces or special characters. Will be used in routing, simplifying URLs. For example: "http://<myportaladdress>/customers" would be a URL for a data view with "customers" as controller name.|
 | =Title= |String(100)|Used as page title|
 | =Description= |String(max)|Rich free-text displayed on the main component page|
 | =Entity= |String(100)|User's object name for the database object. For example: "contact". Default value: "item"|
@@ -116,15 +117,14 @@ Each record in this table represents a single data model, with a single underlyi
   - Allow Delete
   - Allow Clone
   - Enable Items List (datatable)
-  - Enable Server-Side Search (advanced search)
+  - Enable Column Search (advanced search)
   - Enable Quick-Search (toggles whether to allow quick free-text search on the table)
   - Show Info (toggles an info bar indicating how many rows out of what total are currently being showed) ([[https://datatables.net/reference/option/info][more info]])
   - Column Footers (toggles whether to show column headers at the bottom of the table as well)
   - Sortable Columns (toggles whether to allow users to dynamically sort columns) ([[https://datatables.net/reference/option/ordering][more info]])
-  - Pagination (toggles whether to split records into pages based on page size) ([[https://datatables.net/reference/option/paging][more info]])
+  - Pagination (toggles whether to split records into pages based on page size) ([[https://datatables.net/reference/option/paging][more info]]). If this toggle is turned off, datatable scroller will be used instead ([[https://datatables.net/extensions/scroller][more info]]).
   - Page Size Selection	([[https://datatables.net/reference/option/lengthChange][more info]])
   - Client-Side State Save ([[https://datatables.net/examples/basic_init/state_save.html][more info]])
-  - Optimize for large data sets (enables server side processing) ([[https://datatables.net/manual/server-side][more info]])
   - Show "Copy to Clipboard" button ([[https://datatables.net/reference/button/copy][more info]])
   - Show "Export to CSV" button ([[https://datatables.net/reference/button/csv][more info]])
   - Show "Export to Excel" button ([[https://datatables.net/reference/button/excel][more info]])
@@ -134,29 +134,27 @@ Each record in this table represents a single data model, with a single underlyi
   - Enable Row Details ([[https://datatables.net/examples/server_side/row_details.html][more info]])
   - Enable Row Selection (allows bulk actions on selected rows) ([[https://datatables.net/extensions/select][more info]])
   - Enable Fixed Headers ([[https://datatables.net/extensions/fixedheader/][more info]])
-  - Enable Scroller ([[https://datatables.net/extensions/scroller][more info]])
 | =CSSTitle= |String|CSS class for the page title. Default: "" (base h1 style)|
 | =CSSDescription= |String|CSS class for the page description. Default: "" (base p style)|
 | =CSSTable= |String|CSS class for the data table. Default: "table table-bordered table-striped table-hover"|
-| =CSSAddBtn= |String|CSS class for the "add" button. Default: "btn btn-primary"|
-| =CSSEditBtn= |String|CSS class for the "edit" button. Default: "btn btn-primary"|
-| =CSSDeleteBtn= |String|CSS class for the "delete" button. Default: "btn btn-danger"|
-| =CSSCloneBtn= |String|CSS class for the "clone" button. Default: "btn btn-primary"|
+| =CSSAddBtn= |String|CSS class for the "add" button. Default: "btn btn-success btn-sm"|
+| =CSSEditBtn= |String|CSS class for the "edit" button. Default: "btn btn-success btn-sm"|
+| =CSSDeleteBtn= |String|CSS class for the "delete" button. Default: "btn btn-danger btn-sm"|
+| =CSSCloneBtn= |String|CSS class for the "clone" button. Default: "btn btn-info btn-sm"|
 | =CSSSaveBtn= |String|CSS class for the "save" buttons. Default: "btn btn-success"|
 | =CSSCancelBtn= |String|CSS class for the "cancel" button. Default: "btn btn-default"|
-| =CSSRow= |String|CSS default class for the "TR" element of each table row. Default: "" (base TR styling). This styling will be overwritten by the DT_RowClass column, if such is returned.|
 | =DBDTRowClassColumn= |String (255)|Optional database column (SQL name) containing the CSS class name to be used as DT_RowClass which sets the class of the TR element. Example value: "table-success".|
-| =PanelGroupsType= |Enum|Sets the type of panel groups, determining how they would look like. Possible values:
+| =PanelGroupsType= |Enum|Sets the type of panel groups, determining how they would look like ([[https://getbootstrap.com/docs/4.3/components/navs/][more info]]). Possible values:
   - Tabs
   - Pills
-  - Nav Items
+  - Nav Links
   - Vertical Tabs
   - Vertical Pills
-  - Vertical Nav Items
+  - Vertical Nav Links
   - Accordion
   - Wizard Steps
 | =PanelGroupFlags= |Int|A bitwise multi-value field for various toggles. Possible options:
-  - Enable Scroll Spy (Relevant to horizontal and vertical pills and nav items only. Shows all panel groups in the same page, and enables a [[https://startbootstrap.com/templates/scrolling-nav/][ScrollSpy]] control for navigation.)
+  - Enable Scroll Spy (Relevant to horizontal and vertical pills, tabs and nav items only. Shows all panel groups in the same page, and enables a [[https://startbootstrap.com/templates/scrolling-nav/][ScrollSpy]] control for navigation.)
   - Fixed Menu (if enabled, the panel group menu will be fixed on screen, serving as another navbar)
 
 * crude.DataViewPanelGroup
@@ -166,11 +164,13 @@ Equivalent of Evolutility's =tab= element.
 Panel Groups are used to divide a page into several "pseudo-pages" that would contain different sets of panels displayed separately. A panel group contains one or more panels and fields.
 The panel groups can be displayed as:
 
-- Nav Items
+- Nav Links
 - Tabs
 - Pill Tabs
 - Accordion
 - Wizard Steps
+
+Panel group items can either be displayed horizontally at the top of the page, or vertically at the side of the page, depending on the data view configuration.
 
 |Column Name|Data Type|Description|
 |---+---+----|
@@ -181,7 +181,7 @@ The panel groups can be displayed as:
 | =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-book".|
 | =Logo= |String(255)|An optional image file to be used as the group's "logo" (similar to Glyph).|
 | =Description= |String(max)|A rich-text description to be displayed at the top of the group|
-| =Order= |Int|A number representing the order in which the group should be displayed|
+| =GroupOrder= |Int|A number representing the order in which the group should be displayed|
 | =CSSGroup= |String|CSS class for the group element. Default: "" (use base styling based on group types).|
 
 * crude.DataViewPanel
@@ -199,13 +199,13 @@ Panels are used to visually group fields on the screen (in edit and view modes).
 | =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-address-card".|
 | =Logo= |String(255)|An optional image file to be used as the panel's "logo" (similar to Glyph).|
 | =Description= |String(max)|A rich-text description to be displayed at the top of the panel|
-| =Order= |Int|A number representing the order in which the panel should be displayed|
-| =Width= |Int|A number between 1 and 100, representing in percents how much space the panel would take|
+| =PanelOrder= |Int|A number representing the order in which the panel should be displayed|
+| =Width= |Int|A number between 1 and 100, representing in percents how much space the panel would take horizontally|
 | =Flags= |Int|A bitwise multi-value field for various toggles. Possible options:
   - Optional (whether to skip the panel from displaying, if every field contained is empty and optional. In View mode only).
   - Collapsible (whether to allow users to collapse/expand this panel)
   - Closed By Default (if this panel is collapsible, enabling this will make it collapsed by default)
-| =CSSPanel= |String|CSS class for the panel element.|
+| =CSSPanel= |String|CSS class for the panel element. Default is '' (using base element styling)|
 
 * crude.DataViewField
 
@@ -218,11 +218,12 @@ The data view fields represent fields on the screen, and database columns at onc
 | =FieldID= |Auto Increment|Primary Key|
 | =PanelID= |Foreign Key|References [[#crudeDataViewPanel][crude.DataViewPanel]]|
 | =FieldLabel= |String(100)|The field title visible to users|
+| =FieldIdentifier= |String (100)|Short text to use as a unique identifier for this field within the dataview. This identifier will be used when replacing placeholders in various expressions. If not specified, it would default to "Field_x" where x would be the FieldId. For example: "Field_123". [[Expression-Placeholders]][more info about expression placeholders]]|
 | =Glyph= |String(100)|CSS class name to be used as a glyph icon to prepend to the field (optional). Example: "fas fa-at".|
-| =Help= |String(4000)|Help text to be displayed under the field while editing|
+| =Help= |String(4000)|Help text to be displayed under the field while editing. Can be formatted rich text.|
 | =Tooltip= |String(1000)|Tooltip text to be displayed when hovering over the field while viewing|
 | =Placeholder= |String(1000)|Expression to be used as placeholder while editing this field|
-| =FieldOrder= |Int|Number representing the order in which this field will be displayed.|
+| =FieldOrder= |Int|Number representing the sort order in which this field will be displayed.|
 | =FieldType= |Enum|The type of the field as described in more details in [[Field-Types][field types]]. Possible values:
   - boolean (yes/no)
   - integer
@@ -240,10 +241,10 @@ The data view fields represent fields on the screen, and database columns at onc
   - image (Path to file)
   - document (Path to file)
   - dropdown (list of values)
-  - multi-selection dropdown (list of values)
+  - multi-selection dropdown (comma separated list of values)
   - url
 | =DefaultValue= |String(max)|Default value for the field displayed while creating a new record|
-| =Format= |String(100)|Format for fields of type =boolean=, =date=, =datetime=, =time=, =decimal=, or =integer=. Examples: "$'#,##0.00", "YYYY-MM-DD"|
+| =Format= |String(100)|Format pattern regular expression.|
 | =MaxLength= |Int|Maximum number of characters allowed for the field (relevant to most field types)|
 | =Height= |Int|Height property for certain field types: =textarea=, =html=, =image= and multi-selection dropdown|
 | =Width= |Int|Width of the field in percentage of the Panel it belongs to.|
@@ -257,22 +258,21 @@ The data view fields represent fields on the screen, and database columns at onc
   - Allow in Quick Search
   - Allow in Advanced Search
   - Sortable
-| =URLLabel= |String(300)|Expression to be used as URL label for =url= field types|
-| =URLPath= |String(4000)|Expression to be used as URL path for =url= field types|
+| =URLPath= |String(4000)|Expression to be used as URL path. Turns the field text into a clickable link. The expression can contain field placeholders. For example: ={{row[Field_3]}}= or ={{this}}= (the placeholder ={{this}}= is a special placeholder which will be replaced by the data value of the current field, i.e =DBColumn= ).|
 | =CSSViewLabel= |String|CSS class for this field's label element while viewing a single item. Default: "" (base styling of text)|
 | =CSSEditLabel= |String|CSS class for this field's label element while editing or adding a single item. Default: "" (base styling of label element)|
-| =CSSCell= |String|CSS class for how the field would look like in the data table (TBD: using either a span or div tag). Default value: "" which means base text styling, and in case of =url= field types default is: "btn btn-primary".|
+| =CSSCell= |String|CSS class for how the field would look like in the data table (TBD: using either a span or div tag). Default value: "" which means base text styling, and in case of =url= field types default is: "btn btn-link".|
 | =CSSColumnHeader= |String|CSS class for this field's column header element in the data table. Default: "" (base styling of th element)|
 | =DBColumn= |String(255)|Database source column (SQL name) for the field|
 | =DBColumnImage= |String(255)|Optional database column (SQL name) containing the filename of the image to display for this field.|
 | =DBColumnGlyph= |String(255)|Optional database column (SQL name) containing the CSS class name to use as a glyph for this field.|
-| =DBDTRowClassColumn= |String (255)|Optional database column (SQL name) containing the CSS class name which sets the class of the row in the data table. Example values: "table-danger", "text-success", "text-warning".|
-| =DBLOVConnectionString= |String(200)|A connection string identifier name as configured in web.config's list of connection strings. To be used for displaying values for list of values field types (dropdown and multi-selection dropdown)|
+| =DBDTCellClassColumn= |String (255)|Optional database column (SQL name) containing the CSS class name which sets the class of the cell in the data table. Example values: "alert alert-danger", "text-success", "text-warning".|
+| =DBLOVDataSourceId= |Foreign key|References [[#crudedatasource][crude.DataSource]]. To be used for displaying values for list of values field types (dropdown and multi-selection dropdown)|
 | =DBLOVTable= |String(300)|Name of driving table for list of values field types|
 | =DBLOVValueColumn= |String(255)|Name of the primary key column used as value for list of values field types|
 | =DBLOVLabelColumn= |String(255)|Name of the column used as label for list of values field types|
 | =DBLOVGroupColumn= |String(255)|Name of the column used as group label for list of values field types|
-| =DBLOVAddition= |String(1000)|SQL expression to be added to the end of the list of values SQL query, after the FROM expression. This can be used for adding =WHERE=, =GROUP BY=, =HAVING= and =ORDER BY= expressions. All in all, the list of values SQL query would be constructed like this: "SELECT =DBLOVValueColumn= AS lovvalue, =DBLOVLabelColumn= AS lovlabel, =DBLOVGroupColumn= AS lovgroup FROM =DBLOVTable= =DBLOVAddition="|
+| =DBLOVAddition= |String(1000)|SQL expression to be added to the end of the list of values SQL query, after the FROM expression. This can be used for adding =WHERE=, =GROUP BY=, =HAVING=, =UNION= and =ORDER BY= expressions. All in all, the list of values SQL query would be constructed like this: "SELECT =DBLOVValueColumn= AS lovvalue, =DBLOVLabelColumn= AS lovlabel, =DBLOVGroupColumn= AS lovgroup FROM =DBLOVTable= =DBLOVAddition="|
 
 * crude.DataViewGridPanel
 
@@ -287,7 +287,7 @@ The screenshot below shows an order. The master is composed of 3 panels, one pan
 |Column Name|Data Type|Description|
 |---+---+----|
 | =GridPanelID= |Auto Increment|Primary Key|
-| =PanelID= |Foreign Key|References [[#crudeDataViewPanel][crude.DataViewPanel]]. Used for determining position of the grid in the screen, based on within which panel it's nested.|
+| =PanelID= |Foreign Key|References [[#crudeDataViewPanel][crude.DataViewPanel]]. Used for determining the position of the grid on the screen, based on within which panel it's nested.|
 | =ViewID= |Foreign Key|References [[#crudeDataView][crude.DataView]]. Used for configuring the DB table source and fields.|
 | =DBFKColumn= |String(255)|Sets the database column name in the child data view which would serve as a foreign key to the master data view's primary key column. This column would be automatically filtered while displaying the grid, and it would automatically be filled when adding new records in the grid.|
 | =Flags= |Int|A bitwise multi-value field for setting various toggles. Possible options TBD (for future use)|
@@ -320,7 +320,7 @@ Equivalent of Evolutility's =query= used within "Selections".
 | =Label= |String(255)|Query title|
 | =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-exclamation-circle".|
 | =QueryOrder= |Int|Number determining the order in which the query will be displayed within the list.|
-| =QueryID= |String(50)|Key used to identity each query within the list. Each key can be used in links within the page to force the control to display the corresponding query. Example: Assuming "sfo" is a QueryID you entered for one of the queries, a link to it would look like this: "<a href="javascript:__doPostBack('evo1','q:sfo')">Restaurants in San Francisco</a>"|
+| =QueryIdentifier= |String(50)|Key used to identity each query within the list. Each key can be used in links within the page to force the control to display the corresponding query. Example: Assuming "sfo" is a QueryIdentifier you entered for one of the queries, a link to it would look like this: "<a href="javascript:__doPostBack('evo1','q:sfo')">Restaurants in San Francisco</a>"|
 | =DBWhere= |String(4000)|SQL Where clause for the query (will be appended to the regular query of the parent data view)|
 
 * crude.DataViewAction
@@ -329,11 +329,14 @@ Each dataview can have, in addition to its data displayed, also a set of customi
 
 Action buttons could be placed either at the top of the page, and even be formatted as a hierarchical menu, or as contextual buttons per each row in the datatable (right next to the Edit/Clone/Delete buttons).
 
+After activating an action, a modal will be displayed with the text string returned as response (except for http links which would simply open the URL).
+
 |Column Name|Data Type|Description|
 |---+---+----|
 | =ActionID= |Auto Increment|Primary Key|
 | =ViewID= |Foreign Key|References [[#crudeDataView][crude.DataView]]|
 | =PermissionSegmentID= |Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]. Default: NULL (inherit from DataView).|
+| =IsPerRow= |Boolean|Determines whether this action button is per each row, or otherwise as a button on the toolbar.|
 | =ParentActionID= |Foreign Key|References *crude.DataViewAction* (recursive)|
 | =ActionType= |Enum|Determines the type of action. Possible values:
   - HTTP link
@@ -344,11 +347,10 @@ Action buttons could be placed either at the top of the page, and even be format
 | =Glyph= |String|CSS class name for this button's glyph icon (optional). Example: "fas fa-globe"|
 | =Tooltip= |String(200)|Tooltip to be displayed when hovering over this action button|
 | =Description= |String(max)|This is a rich-text to be displayed in the pop-up modal (relevant to parameterized)|
-| =ButtonStyle= |String(100)|A CSS class name to be used as the =a= element's =class= attribute.|
+| =CSSButton= |String(100)|A CSS class name to be used as the =a= element's =class= attribute. Default: "btn btn-primary btn-sm"|
 | =ActionOrder= |Int|Number determining the order in which the action button will be displayed.|
 | =Flags= |Int|A bitwise multi-value field used for setting various toggles. Possible values:
   - Require Confirmation (determines whether to display confirmation modal before executing the action)
-  - Contextual (determines whether the action button shows up per each row instead of at the toolbar)
   - Open In New Window (relevant to HTTP links, determines whether to open in a new window)
 | =ActionExpression= |String(4000)|Determines the behavior of this action.
   - If ActionType is HTTP Link, this expression will be used as URL path.
@@ -359,8 +361,10 @@ Action buttons could be placed either at the top of the page, and even be format
 
 * crude.DataViewActionParameter
 
-Action parameters can be configured for all action types (HTTP Link, DB SQL Command, DB SQL Procedure).
+Action parameters can be configured for all action types (HTTP Link, DB SQL Command, DB SQL Procedure, JavaScript function).
 A modal dialog will be displayed for setting parameter values before execution, and/or use pre-configured "default" values.
+
+Parameters for http links would be appended to the URL. DB Commands and procedures would receive parameters as SQL parameters, and JavaScript functions would also receive these parameters accordingly.
 
 |Column Name|Data Type|Description|
 |---+---+----|
@@ -369,7 +373,7 @@ A modal dialog will be displayed for setting parameter values before execution, 
 | =ParamName= |String(255)|System name of the parameter.|
 | =Label= |String(100)|The parameter label visible to users|
 | =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-credit-card".|
-| =Help= |String(4000)|Help text to be displayed under the parameter|
+| =Help= |String(4000)|Help text to be displayed under the parameter. Can be formatted rich text.|
 | =Tooltip= |String(1000)|Tooltip text to be displayed when hovering over the parameter|
 | =Placeholder= |String(1000)|Expression to be used as placeholder|
 | =ParamOrder= |Int|Number representing the order in which this parameter will be displayed.|
@@ -400,12 +404,12 @@ A modal dialog will be displayed for setting parameter values before execution, 
   - Read Only
   - Hidden
 | =CSSLabel= |String|CSS class name for this parameter's label. Default: "" (base styling of label element)|
-| =DBLOVConnectionString= |String(200)|A connection string identifier name as configured in web.config's list of connection strings. To be used for displaying values for list of values parameter types (dropdown and multi-selection dropdown)|
+| =DBLOVDataSourceId= |Foreign key|References [[#crudedatasource][crude.DataSource]]. To be used for displaying values for list of values parameter types (dropdown and multi-selection dropdown)|
 | =DBLOVTable= |String(300)|Name of driving table for list of values parameter types|
 | =DBLOVValueColumn= |String(255)|Name of the primary key column used as value for list of values parameter types|
 | =DBLOVLabelColumn= |String(255)|Name of the column used as label for list of values parameter types|
 | =DBLOVGroupColumn= |String(255)|Name of the column used as group label for list of values parameter types|
-| =DBLOVAddition= |String(1000)|SQL expression to be added to the end of the list of values SQL query, after the FROM expression. This can be used for adding =WHERE=, =GROUP BY=, =HAVING= and =ORDER BY= expressions. All in all, the list of values SQL query would be constructed like this: "SELECT =DBLOVValueColumn= AS lovvalue, =DBLOVLabelColumn= AS lovlabel, =DBLOVGroupColumn= AS lovgroup FROM =DBLOVTable= =DBLOVAddition="|
+| =DBLOVAddition= |String(1000)|SQL expression to be added to the end of the list of values SQL query, after the FROM expression. This can be used for adding =WHERE=, =GROUP BY=, =HAVING=, =UNION= and =ORDER BY= expressions. All in all, the list of values SQL query would be constructed like this: "SELECT =DBLOVValueColumn= AS lovvalue, =DBLOVLabelColumn= AS lovlabel, =DBLOVGroupColumn= AS lovgroup FROM =DBLOVTable= =DBLOVAddition="|
 
 * crude.DataViewChart
 
