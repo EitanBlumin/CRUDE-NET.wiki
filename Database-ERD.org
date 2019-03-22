@@ -254,8 +254,8 @@ The data view fields represent fields on the screen, and database columns at onc
   - html (Rich Text Format)
   - image (Path to file)
   - document (Path to file)
-  - dropdown (list of values)
-  - multi-selection dropdown (comma separated list of values)
+  - lookup (single value from a list of values)
+  - list of values (multi value comma separated)
   - url
 | =DefaultValue= |String(max)|Default value for the field displayed while creating a new record|
 | =Format= |String(100)|Format pattern regular expression.|
@@ -281,12 +281,15 @@ The data view fields represent fields on the screen, and database columns at onc
 | =DBColumnImage= |String(255)|Optional database column (SQL name) containing the filename of the image to display for this field.|
 | =DBColumnGlyph= |String(255)|Optional database column (SQL name) containing the CSS class name to use as a glyph for this field.|
 | =DBDTCellClassColumn= |String (255)|Optional database column (SQL name) containing the CSS class name which sets the class of the cell in the data table. Example values: "alert alert-danger", "text-success", "text-warning".|
-| =DBLOVDataSourceId= |Foreign key|References [[#crudedatasource][crude.DataSource]]. To be used for displaying values for list of values field types (dropdown and multi-selection dropdown)|
-| =DBLOVTable= |String(300)|Name of driving table for list of values field types|
-| =DBLOVValueColumn= |String(255)|Name of the primary key column used as value for list of values field types|
-| =DBLOVLabelColumn= |String(255)|Name of the column used as label for list of values field types|
-| =DBLOVGroupColumn= |String(255)|Name of the column used as group label for list of values field types|
-| =DBLOVAddition= |String(1000)|SQL expression to be added to the end of the list of values SQL query, after the FROM expression. This can be used for adding =WHERE=, =GROUP BY=, =HAVING=, =UNION= and =ORDER BY= expressions. All in all, the list of values SQL query would be constructed like this: "SELECT =DBLOVValueColumn= AS lovvalue, =DBLOVLabelColumn= AS lovlabel, =DBLOVGroupColumn= AS lovgroup FROM =DBLOVTable= =DBLOVAddition="|
+| =LOVViewId= |Foreign key|References [[#crudedataview][crude.DataView]]. To be used for displaying values for list of values field types (lookup and multi value)|
+| =LOVType= |Enum|The display type of the list of values. Possible options:
+    - Default (based on dataview default list of values type)
+    - Dropdown combo box
+    - Radio buttons
+    - Checkboxes
+    - Buttons
+    - Switches
+| =LOVIsMultiple= |Boolean|Determines whether single value or multi value|
 
 * crude.DataViewGridPanel
 
@@ -406,8 +409,8 @@ Parameters for http links would be appended to the URL. DB Commands and procedur
   - html (Rich Text Format)
   - image (Path to file)
   - document (Path to file)
-  - dropdown (list of values)
-  - multi-selection dropdown (list of values)
+  - lookup (single value from a list of values)
+  - list of values (multi value comma separated)
 | =DefaultValue= |String(max)|Default value for the parameter|
 | =Format= |String(100)|Format for parameters of type =boolean=, =date=, =datetime=, =time=, =decimal=, or =integer=. Examples: "$'#,##0.00", "YYYY-MM-DD"|
 | =MaxLength= |Int|Maximum number of characters allowed for the parameter|
@@ -418,12 +421,15 @@ Parameters for http links would be appended to the URL. DB Commands and procedur
   - Read Only
   - Hidden
 | =CSSLabel= |String|CSS class name for this parameter's label. Default: "" (base styling of label element)|
-| =DBLOVDataSourceId= |Foreign key|References [[#crudedatasource][crude.DataSource]]. To be used for displaying values for list of values parameter types (dropdown and multi-selection dropdown)|
-| =DBLOVTable= |String(300)|Name of driving table for list of values parameter types|
-| =DBLOVValueColumn= |String(255)|Name of the primary key column used as value for list of values parameter types|
-| =DBLOVLabelColumn= |String(255)|Name of the column used as label for list of values parameter types|
-| =DBLOVGroupColumn= |String(255)|Name of the column used as group label for list of values parameter types|
-| =DBLOVAddition= |String(1000)|SQL expression to be added to the end of the list of values SQL query, after the FROM expression. This can be used for adding =WHERE=, =GROUP BY=, =HAVING=, =UNION= and =ORDER BY= expressions. All in all, the list of values SQL query would be constructed like this: "SELECT =DBLOVValueColumn= AS lovvalue, =DBLOVLabelColumn= AS lovlabel, =DBLOVGroupColumn= AS lovgroup FROM =DBLOVTable= =DBLOVAddition="|
+| =LOVViewId= |Foreign key|References [[#crudedataview][crude.DataView]]. To be used for displaying values for list of values field types (lookup and multi value)|
+| =LOVType= |Enum|The display type of the list of values. Possible options:
+    - Default (based on dataview default list of values type)
+    - Dropdown combo box
+    - Radio buttons
+    - Checkboxes
+    - Buttons
+    - Switches
+| =LOVIsMultiple= |Boolean|Determines whether single value or multi value|
 
 * crude.DataViewChart
 
