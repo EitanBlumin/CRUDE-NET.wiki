@@ -381,7 +381,7 @@ After activating an action, a modal will be displayed with the text string retur
 Action parameters can be configured for all action types (HTTP Link, DB SQL Command, DB SQL Procedure, JavaScript function).
 A modal dialog will be displayed for setting parameter values before execution, and/or use pre-configured "default" values.
 
-Parameters for http links would be appended to the URL. DB Commands and procedures would receive parameters as SQL parameters, and JavaScript functions would also receive these parameters accordingly.
+Parameters for http links would be appended to the URL querystring. DB Commands and procedures would receive parameters as SQL parameters, and JavaScript functions would also receive these parameters accordingly.
 
 |Column Name|Data Type|Description|
 |---+---+----|
@@ -428,6 +428,7 @@ Parameters for http links would be appended to the URL. DB Commands and procedur
     - Radio buttons
     - Checkboxes
     - Buttons
+    - Select2 control
     - Switches
 | =LOVIsMultiple= |Boolean|Determines whether single value or multi value|
 
