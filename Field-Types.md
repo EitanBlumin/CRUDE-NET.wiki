@@ -83,8 +83,7 @@ Multi-selection dropdown lets you select more than one value from the list of va
 The list of selected values will be saved as a comma-separated list (for example: "1, 3, 15, 12"). Therefore the corresponding DBColumn data type should be varchar or nvarchar.
 
 Bitwise is similar to multi-selection in function, but instead of concatenating the selected values with commas, the values are added mathematically. The column data type must be integer compatible (int,bigint). The bitwise values must be powers of 2. For example: 1, 2, 4, 8, 16, 32... This way any sort of integer value can be broken down into a unique collection of its bitwise components. For example: the integer number 1234 can be uniquely broken down into: 1024+128+64+16+2
-To learn more about bitwise numbers and how to use them, [click here](
-https://www.google.com/search?q=what+is+bitwise&oq=what+is+bitwise).
+To learn more about bitwise numbers and how to use them, [click here](https://www.mssqltips.com/sqlservertip/1218/sql-server-bitwise-operators-to-store-multiple-values-in-one-column/).
 
 # Custom Field Types
 
