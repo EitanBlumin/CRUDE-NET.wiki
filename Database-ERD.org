@@ -630,7 +630,7 @@ Instead, it will serve exclusively as a parent tree node (if in side bar) or a d
 
 * crude.FilterOperator
 
-Based on the [[/EitanBlumin/DynamicFilters][Dynamic Filters]] solution.
+Based on the [[/EitanBlumin/DynamicFilters][Dynamic Filters]] solution, to be used for advanced search.
 
 Defines a set of filter operators (equals, not equals, larger than, smaller than, in, contains, starts with...), whether they're a multi value operator or not, and their respective database expression template.
 
@@ -651,7 +651,7 @@ The template for "in" is:
 | =OperatorID= |Auto Increment|Primary Key|
 | =Identifier= |String|Unique identifier for this operator to be used inside the code.|
 | =Label= |String|Text to show users when selecting operators|
-| =Glyph= |String|CSS class name used as a glyph icon for this menu item. Example: "fa fa-not-equal"|
+| =Glyph= |String|CSS class name used as a glyph icon for this operator. Example: "fa fa-not-equal"|
 | =MultiValue= |Boolean|Sets whether parameters affected by this operator should be treated as multi-valued (i.e. table variable with a single =value= column).|
 | =DBTemplate= |String|Defines the database expression template for this operator. {Column} and {Parameter} can be used as palceholders within the template. For example, the template for "starts with" is: "{Column} LIKE {Parameter} + '%'" and the template for "in" (which is a multi-value operator), is: "{Column} IN (SELECT [value] FROM {Parameter})".|
 
