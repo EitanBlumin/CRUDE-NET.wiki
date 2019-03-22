@@ -104,6 +104,7 @@ Each record in this table represents a single data model, with a single underlyi
 | =LOVGroupField= |String|Determines the database column that should be used as the group label in a list of values. If not set, items won't be grouped.|
 | =LOVGlyphField= |String| Determines the database column that should be used for the glyph icon in a list of values (where supported). If not set, glyph icons won't be used.|
 | =LOVIsDefaultField= |String|Determines the database column (must be of a Boolean type), which would be used in a list of values to determine which item(s) should be selected by default. If not set, no default items would be set.|
+| =LOVTooltipField= |String|Determines the database column to be used as a tooltip in a list of values. If not specified, no tooltips would be used.|
 | =LOVDefaultListType= |Enum|Determines the type of list that would be used, if not overridden explicitly. Possible values:
     - Dropdown list (default, normal Dropdown combo box)
     - Radio buttons
@@ -129,6 +130,7 @@ Each record in this table represents a single data model, with a single underlyi
   - Allow Delete
   - Allow Clone
   - Enable Items List (datatable)
+| =DTFlags= |Int|A bitwise multi-value field for various toggles for the datatable. Possible values:
   - Enable Column Search (advanced search)
   - Enable Quick-Search (toggles whether to allow quick free-text search on the table)
   - Show Info (toggles an info bar indicating how many rows out of what total are currently being showed) ([[https://datatables.net/reference/option/info][more info]])
@@ -230,7 +232,7 @@ The data view fields represent fields on the screen, and database columns at onc
 | =FieldID= |Auto Increment|Primary Key|
 | =PanelID= |Foreign Key|References [[#crudeDataViewPanel][crude.DataViewPanel]]|
 | =FieldLabel= |String(100)|The field title visible to users|
-| =FieldIdentifier= |String (100)|Short text to use as a unique identifier for this field within the dataview. This identifier will be used when replacing placeholders in various expressions. If not specified, it would default to "Field_x" where x would be the FieldId. For example: "Field_123". [[Expression-Placeholders]][more info about expression placeholders]]|
+| =FieldIdentifier= |String (100)|Short text to use as a unique identifier for this field within the dataview. This identifier will be used when replacing placeholders in various expressions. For example: If "MyField" is specified as the identifier, then you can use ={{row[MyField]}}= as a placeholder for it in other fields. If not specified, it would default to "Field_x" where x would be the FieldId. For example: "Field_123", and then ={{row[Field_123]}}= would be the placeholder. [[Expression-Placeholders]][more info about expression placeholders]]|
 | =Glyph= |String(100)|CSS class name to be used as a glyph icon to prepend to the field (optional). Example: "fas fa-at".|
 | =Help= |String(4000)|Help text to be displayed under the field while editing. Can be formatted rich text.|
 | =Tooltip= |String(1000)|Tooltip text to be displayed when hovering over the field while viewing|
