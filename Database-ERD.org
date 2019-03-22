@@ -99,6 +99,18 @@ Each record in this table represents a single data model, with a single underlyi
 | =SPGetOne= |String(300)|Name of stored procedure for retrieving details of a single record. Expected parameters: @ItemID, @UserID.
 | =SPDelete= |String(300)|Name of the stored procedure for deleting records. Expected parameters: @ItemID, @UserId.|
 | =SPModify= |String(300)|Name of the stored procedure for updating or inserting records. Expected parameters: @ItemID (null if inserting), @UserID, @Field1, @Field2, etc... (one parameter per each editable field, ordered).|
+| =LOVValueField= |String|If this field is set, it enables this dataview to be used as a list of values. This determines the database column name that should be used as the value.|
+| =LOVTitleField= |String|Determines the database column that should be used as the label in a list of values. If not set, the value field will be used instead.|
+| =LOVGroupField= |String|Determines the database column that should be used as the group label in a list of values. If not set, items won't be grouped.|
+| =LOVGlyphField= |String| Determines the database column that should be used for the glyph icon in a list of values (where supported). If not set, glyph icons won't be used.|
+| =LOVIsDefaultField= |String|Determines the database column (must be of a Boolean type), which would be used in a list of values to determine which item(s) should be selected by default. If not set, no default items would be set.|
+| =LOVDefaultListType= |Enum|Determines the type of list that would be used, if not overridden explicitly. Possible values:
+    - Dropdown list (default, normal Dropdown combo box)
+    - Radio buttons
+    - Checkboxes
+    - Buttons
+    - Select2 control
+    - Switches
 | =DTDefaultPageSize= |Int|Sets the default number of records per page. Ignored if pagination is disabled.|
 | =DTPagingStyle= |Enum|Sets how pagination buttons would look like. Ignored if pagination is disabled ([[https://datatables.net/reference/option/pagingType][more info]]). Possible values:
   - First, Previous, Next and Last buttons, plus page numbers
