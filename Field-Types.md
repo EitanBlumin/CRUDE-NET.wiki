@@ -18,8 +18,8 @@ In this page:
 - [html](#-html)
 - [image](#-image)
 - [document](#-document)
-- [dropdown](#-dropdown-multi-selection-dropdown)
-- [multi-selection dropdown](#-dropdown-multi-selection-dropdown)
+- [lookup](#-dropdown-multi-selection-dropdown)
+- [multi-value lookup](#-dropdown-multi-selection-dropdown)
 - [Custom Field Types](#custom-field-types)
 
 # ![boolean](http://www.evolutility.org/PixEvo/dico/ft-bool.gif) boolean
