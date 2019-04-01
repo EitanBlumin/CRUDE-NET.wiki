@@ -453,7 +453,21 @@ Equivalent of evolutility's =EVOL_User=. Also comparable to aspnet_Users.
 
 Passwords are saved as one-way hash values, with a salt randomly generated per each user/password.
 
-TBA
+|Column Name|Data Type|Description|
+|---+---+----|
+| =UserID= |Auto Increment|Primary Key|
+| =Active= |Boolean|Whether the user account is enabled or not|
+| =IsAdmin= |Boolean|Whether the user has master admin permissions|
+| =Login= |String(50)|The username used during authentication|
+| =HashSalt= |String(25)|A random character string uniquely generated per each user password. Used for adding complexity to the password hash|
+| =PasswordHash= |Binary|A one-way hash result of the user's password, together with the =HashSalt= . i.e. HASH(Clear Text Password + HashSalt) = PasswordHash |
+| =Email= |String(100)|The user's email address, used for registration and password reset|
+| =Phone= |String(20)|The user's phone number, might be used for 2-factor authentication (if implementation allows)|
+| =Flags= |Int|A bitwise collection of various toggles for this user. Possible values TBD|
+| =ProfileFields= |Json/XML|A dynamic collection of user profile fields, either in JSON or XML format. e.g. Address, City, Country, First and Last Name, Notes, etc.|
+
+I'm not sure yet what's the best way to go about the extendable user's profile fields. Whether to save them in a single document column (JSON or XML), or as regular relational table columns.
+Also, there may be more columns TBA.
 
 * crude.Role
 
