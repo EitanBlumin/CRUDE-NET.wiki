@@ -39,5 +39,5 @@ Unfortunately, they all lack certain features that I believe are critical, but s
 * [Evolutility on React + Node.js + PostgreSQL](https://github.com/evoluteur/evolutility-ui-react)
 * [NGX-Admin visual template](https://github.com/akveo/ngx-admin)
 
-* [CRUDE-ASP (my own disastrous attempt at doing it myself using classic asp)](https://github.com/EitanBlumin/CRUDE-ASP)
+* [CRUDE-ASP (my own attempt at doing it myself using classic asp)](https://github.com/EitanBlumin/CRUDE-ASP)
 
