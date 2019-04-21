@@ -64,4 +64,4 @@ TBA:
 - Advanced Search implementation
 - Implementation for stored procedure as source
 - Workflow of display logic on the view layer
-- Separation of list of values fields: query data and metadata separately and connect them using angular.
+- Separation of list of values fields: query data and metadata separately and connect them using JS.
