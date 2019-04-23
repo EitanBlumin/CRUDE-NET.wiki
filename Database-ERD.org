@@ -10,10 +10,8 @@ In this page:
 - [[#crudeconfiguration][crude.Configuration]]
 - [[#crudedatasource][crude.DataSource]]
 - [[#crudedataview][crude.DataView]]
-- [[#crudedataviewpanelgroup][crude.DataViewPanelGroup]]
 - [[#crudedataviewpanel][crude.DataViewPanel]]
 - [[#crudedataviewfield][crude.DataViewField]]
-- [[#crudedataviewgridpanel][crude.DataViewGridPanel]]
 - [[#crudedataviewquerygroup][crude.DataViewQueryGroup]]
 - [[#crudedataviewquery][crude.DataViewQuery]]
 - [[#crudedataviewaction][crude.DataViewAction]]
@@ -51,6 +49,8 @@ Controls various site settings.
 
 Each setting would have its own column in this table. Please see [[Site-Settings][Site Settings]] for list of settings.
 
+Exact structure and implementation of this table is TBD
+
 * crude.DataSource
 
 The data source would be the equivalent of a connection string, defining the source server, authentication and default database. However, this table won't contain the connection string itself.
@@ -84,7 +84,7 @@ Each record in this table represents a single data model, with a single underlyi
 | =ViewId= |Auto Increment|Primary Key|
 | =Published= |Boolean|Determines whether this dataview is accessible to end users (otherwise it's only accessible to admins)|
 | =PermissionSegmentId= |Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]|
-| =ControllerName= |String(100)|A unique name to be used as a route (slug) to this module's controller. Must be small case in English, without spaces or special characters. Will be used in routing, simplifying URLs. For example: "http://<myportaladdress>/customers" would be a URL for a data view with "customers" as controller name.|
+| =SlugName= |String(100)|A unique name to be used as a route (slug) to this module. Must be small case in English, without spaces or special characters. Will be used in routing, simplifying URLs. For example: "http://<myportaladdress>/customers" would be a URL for a data view with "customers" as slug name.|
 | =Title= |String(100)|Used as page title|
 | =Description= |String(max)|Rich free-text displayed on the main component page|
 | =Entity= |String(100)|User's object name for the database object. For example: "contact". Default value: "item"|
@@ -148,17 +148,23 @@ Each record in this table represents a single data model, with a single underlyi
   - Enable Row Details ([[https://datatables.net/examples/server_side/row_details.html][more info]])
   - Enable Row Selection (allows bulk actions on selected rows) ([[https://datatables.net/extensions/select][more info]])
   - Enable Fixed Headers ([[https://datatables.net/extensions/fixedheader/][more info]])
-| =CSSTitle= |String|CSS class for the page title. Default: "" (base h1 style)|
-| =CSSDescription= |String|CSS class for the page description. Default: "" (base p style)|
-| =CSSTable= |String|CSS class for the data table. Default: "table table-bordered table-striped table-hover"|
-| =CSSAddBtn= |String|CSS class for the "add" button. Default: "btn btn-success btn-sm"|
-| =CSSEditBtn= |String|CSS class for the "edit" button. Default: "btn btn-success btn-sm"|
-| =CSSDeleteBtn= |String|CSS class for the "delete" button. Default: "btn btn-danger btn-sm"|
-| =CSSCloneBtn= |String|CSS class for the "clone" button. Default: "btn btn-info btn-sm"|
-| =CSSSaveBtn= |String|CSS class for the "save" buttons. Default: "btn btn-success"|
-| =CSSCancelBtn= |String|CSS class for the "cancel" button. Default: "btn btn-default"|
-| =DBDTRowClassColumn= |String (255)|Optional database column (SQL name) containing the CSS class name to be used as DT_RowClass which sets the class of the TR element. Example value: "table-success".|
-| =PanelGroupsType= |Enum|Sets the type of panel groups, determining how they would look like ([[https://getbootstrap.com/docs/4.3/components/navs/][more info]]). Possible values:
+| =ViewTemplate= |String|This will determine the HTML template to be used for rendering this dataview. TBD whether this would be a foreign key to another table, or a string path to a template file.|
+| =DBDTRowClassColumn= |String (255)|Optional database column (SQL name) containing the CSS class name to be used as DT_RowClass which automatically sets the class of the TR element. Example value: "table-success".|
+
+* crude.DataViewPanel
+
+Equivalent of Evolutility's both =panel= and =tab= elements.
+
+Panels are used to visually group fields on the screen (in edit and view modes).
+
+Panels can also contain sub-groups of panels (for example, a panel can contain tabs, which in turn can contain more panels etc.).
+
+|Column Name|Data Type|Description|
+|---+---+----|
+| =PanelID= |Auto Increment|Primary Key|
+| =ParentPanelID= |Foreign Key|Optional recursive parent. References [[#crudeDataViewPanel][crude.DataViewPanel]]|
+| =PanelGroupContainerType= |Enum|Sets the display type of this panel's sub-panels, determining how they would look like ([[https://getbootstrap.com/docs/4.3/components/navs/][more info about Bootstrap Navs]]). Possible values:
+  - Panels (i.e. Cards)
   - Tabs
   - Pills
   - Nav Links
@@ -167,47 +173,6 @@ Each record in this table represents a single data model, with a single underlyi
   - Vertical Nav Links
   - Accordion
   - Wizard Steps
-| =PanelGroupFlags= |Int|A bitwise multi-value field for various toggles. Possible options:
-  - Enable Scroll Spy (Relevant to horizontal and vertical pills, tabs and nav items only. Shows all panel groups in the same page, and enables a [[https://startbootstrap.com/templates/scrolling-nav/][ScrollSpy]] control for navigation.)
-  - Fixed Menu (if enabled, the panel group menu will be fixed on screen, serving as another navbar)
-
-* crude.DataViewPanelGroup
-
-Equivalent of Evolutility's =tab= element.
-
-Panel Groups are used to divide a page into several "pseudo-pages" that would contain different sets of panels displayed separately. A panel group contains one or more panels and fields.
-The panel groups can be displayed as:
-
-- Nav Links
-- Tabs
-- Pill Tabs
-- Accordion
-- Wizard Steps
-
-Panel group items can either be displayed horizontally at the top of the page, or vertically at the side of the page, depending on the data view configuration.
-
-|Column Name|Data Type|Description|
-|---+---+----|
-| =GroupID= |Auto Increment|Primary Key|
-| =ViewID= |Foreign Key|References [[#crudeDataView][crude.DataView]]|
-| =PermissionSegmentID= |Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]. Default: NULL (inherit from DataView).|
-| =Label= |String(100)|Group title to be displayed to users|
-| =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-book".|
-| =Logo= |String(255)|An optional image file to be used as the group's "logo" (similar to Glyph).|
-| =Description= |String(max)|A rich-text description to be displayed at the top of the group|
-| =GroupOrder= |Int|A number representing the order in which the group should be displayed|
-| =CSSGroup= |String|CSS class for the group element. Default: "" (use base styling based on group types).|
-
-* crude.DataViewPanel
-
-Equivalent of Evolutility's =panel= element.
-
-Panels are used to visually group fields on the screen (in edit and view modes).
-
-|Column Name|Data Type|Description|
-|---+---+----|
-| =PanelID= |Auto Increment|Primary Key|
-| =GroupID= |Foreign Key|References [[#crudeDataViewPanelGroup][crude.DataViewPanelGroup]]|
 | =PermissionSegmentID= |Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]. Default: NULL (inherit from Panel Group).|
 | =Label= |String(100)|The panel's title to be displayed to users|
 | =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-address-card".|
@@ -216,7 +181,7 @@ Panels are used to visually group fields on the screen (in edit and view modes).
 | =PanelOrder= |Int|A number representing the order in which the panel should be displayed|
 | =Width= |Int|A number between 1 and 100, representing in percents how much space the panel would take horizontally|
 | =Flags= |Int|A bitwise multi-value field for various toggles. Possible options:
-  - Optional (whether to skip the panel from displaying, if every field contained is empty and optional. In View mode only).
+  - Optional (whether to skip the panel from displaying, if every field contained within it is empty and optional. In View mode only).
   - Collapsible (whether to allow users to collapse/expand this panel)
   - Closed By Default (if this panel is collapsible, enabling this will make it collapsed by default)
 | =CSSPanel= |String|CSS class for the panel element. Default is '' (using base element styling)|
