@@ -598,7 +598,7 @@ The NavUri, ViewID and PageID fields are all optional, and are mutually exclusiv
 If more than one is set anyway, the one chosen will be based on the following priority order: NavUri, ViewID, PageID.
 
 In either case, if this menu item is also the parent of another menu item, no link will be created for this item.
-Instead, it will serve exclusively as a parent tree node (if in side bar) or a dropdown menu (if in top bar), clicking which would show or hide its sub-nodes.
+Instead, it will serve exclusively as a parent tree node, clicking which would show or hide its sub-nodes.
 
 # crude.FilterOperator
 
